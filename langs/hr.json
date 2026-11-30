@@ -63,7 +63,7 @@
     "settings": {
         "version": "Verzija: {{version}}",
         "keepAwake": "Drži zaslon budnim",
-        "nativeVideoPlayer": "Koristite izvorni video player",
+        "nativeVideoPlayer": "Koristite izvorni video reproduktor",
         "fmp4Support": "Preferiraj fMP4 u HLS-u",
         "lightTheme": "Koristite svijetlu temu",
         "systemTheme": "Koristite temu sustava",
