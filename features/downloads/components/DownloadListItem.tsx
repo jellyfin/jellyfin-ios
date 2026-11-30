@@ -7,6 +7,7 @@
  */
 
 import React, { useCallback, useContext, useMemo, type FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { ListItem, Text, ThemeContext } from 'react-native-elements';
 
@@ -15,6 +16,7 @@ import { getItemSubtitle } from '../../../utils/baseItem';
 import type { DownloadAction } from '../constants/DownloadAction';
 import { DownloadStatus } from '../constants/DownloadStatus';
 import type { DownloadItemAction } from '../types/downloadItemAction';
+import { formatBytes, getDurationParts } from '../utils/format';
 
 import DownloadStatusIndicator from './DownloadStatusIndicator';
 
@@ -39,20 +41,26 @@ const DownloadListItem: FC<DownloadListItemProps> = ({
 }) => {
 	const subtitle = useMemo(() => getItemSubtitle(item.item), [ item.item ]);
 	const { theme } = useContext(ThemeContext);
+	const { t } = useTranslation();
 	const progressPercent = Math.round(item.progress * 100);
 	const transferDetails = useMemo(() => {
 		if (item.status !== DownloadStatus.Downloading) return undefined;
 
 		const details = [];
 		if (item.speedBytesPerSecond > 0) {
-			details.push(`${formatBytes(item.speedBytesPerSecond)}/s`);
+			details.push(t('downloads.progress.speed', { size: formatBytes(item.speedBytesPerSecond) }));
 		}
 		if (typeof item.etaSeconds === 'number' && Number.isFinite(item.etaSeconds)) {
-			details.push(`${formatEta(item.etaSeconds)} left`);
+			const { hours, minutes, seconds } = getDurationParts(item.etaSeconds);
+			let time;
+			if (hours > 0) time = t('downloads.duration.hours', { hours, minutes });
+			else if (minutes > 0) time = t('downloads.duration.minutes', { minutes, seconds });
+			else time = t('downloads.duration.seconds', { seconds });
+			details.push(t('downloads.progress.timeRemaining', { time }));
 		}
 
 		return details.length ? details.join(' • ') : undefined;
-	}, [ item.etaSeconds, item.speedBytesPerSecond, item.status ]);
+	}, [ item.etaSeconds, item.speedBytesPerSecond, item.status, t ]);
 
 	const onItemPress = useCallback(() => {
 		// Call select callback if in edit mode
@@ -116,7 +124,7 @@ const DownloadListItem: FC<DownloadListItemProps> = ({
 							/>
 						</View>
 						<Text testID='download-progress-label'>
-							{`${progressPercent}%`}
+							{t('downloads.progress.percent', { percent: progressPercent })}
 						</Text>
 						{transferDetails && (
 							<Text testID='download-transfer-details' style={styles.transferDetails}>
@@ -138,33 +146,6 @@ const DownloadListItem: FC<DownloadListItemProps> = ({
 };
 
 DownloadListItem.displayName = 'DownloadListItem';
-
-const formatBytes = (bytes: number) => {
-	const units = [ 'B', 'KB', 'MB', 'GB', 'TB' ];
-	let size = bytes;
-	let unitIndex = 0;
-
-	while (size >= 1024 && unitIndex < units.length - 1) {
-		size /= 1024;
-		unitIndex++;
-	}
-
-	const precision = size >= 10 || unitIndex === 0 ? 0 : 1;
-	return `${size.toFixed(precision)} ${units[unitIndex]}`;
-};
-
-const formatEta = (etaSeconds: number) => {
-	const totalSeconds = Math.max(0, Math.round(etaSeconds));
-	if (totalSeconds < 60) return `${totalSeconds}s`;
-
-	const minutes = Math.floor(totalSeconds / 60);
-	const seconds = totalSeconds % 60;
-	if (minutes < 60) return seconds ? `${minutes}m ${seconds}s` : `${minutes}m`;
-
-	const hours = Math.floor(minutes / 60);
-	const remainingMinutes = minutes % 60;
-	return remainingMinutes ? `${hours}h ${remainingMinutes}m` : `${hours}h`;
-};
 
 const styles = StyleSheet.create({
 	progressContainer: {

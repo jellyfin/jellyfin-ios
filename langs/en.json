@@ -34,6 +34,17 @@
     "noDownloads": {
         "heading": "No downloads",
         "description": "Content you download will appear here."
+    },
+    "progress": {
+        "percent": "{{percent}}%",
+        "speed": "{{size}}/s",
+        "timeRemaining": "{{time}} left",
+        "downloaded": "{{size}} downloaded"
+    },
+    "duration": {
+        "seconds": "{{seconds}}s",
+        "minutes": "{{minutes}}m {{seconds}}s",
+        "hours": "{{hours}}h {{minutes}}m"
     }
   },
   "home": {

@@ -8,6 +8,7 @@ import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type'
 import { fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 
+import '../../../../i18n';
 import DownloadModel from '../../../../models/DownloadModel';
 import { DownloadAction } from '../../constants/DownloadAction';
 import { DownloadStatus } from '../../constants/DownloadStatus';
