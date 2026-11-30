@@ -47,6 +47,9 @@ const DownloadListItem: FC<DownloadListItemProps> = ({
 		if (item.status !== DownloadStatus.Downloading) return undefined;
 
 		const details = [];
+		if (!item.hasKnownSize && item.bytesWritten > 0) {
+			details.push(t('downloads.progress.downloaded', { size: formatBytes(item.bytesWritten) }));
+		}
 		if (item.speedBytesPerSecond > 0) {
 			details.push(t('downloads.progress.speed', { size: formatBytes(item.speedBytesPerSecond) }));
 		}
@@ -60,7 +63,7 @@ const DownloadListItem: FC<DownloadListItemProps> = ({
 		}
 
 		return details.length ? details.join(' • ') : undefined;
-	}, [ item.etaSeconds, item.speedBytesPerSecond, item.status, t ]);
+	}, [ item.bytesWritten, item.etaSeconds, item.hasKnownSize, item.speedBytesPerSecond, item.status, t ]);
 
 	const onItemPress = useCallback(() => {
 		// Call select callback if in edit mode
@@ -106,26 +109,30 @@ const DownloadListItem: FC<DownloadListItemProps> = ({
 				</ListItem.Subtitle>
 				{item.status === DownloadStatus.Downloading && (
 					<View style={styles.progressContainer}>
-						<View
-							testID='download-progress-bar'
-							style={[
-								styles.progressTrack,
-								{ backgroundColor: theme.colors?.grey5 }
-							]}
-						>
-							<View
-								style={[
-									styles.progressFill,
-									{
-										backgroundColor: theme.colors?.primary,
-										width: `${progressPercent}%`
-									}
-								]}
-							/>
-						</View>
-						<Text testID='download-progress-label'>
-							{t('downloads.progress.percent', { percent: progressPercent })}
-						</Text>
+						{item.hasKnownSize && (
+							<>
+								<View
+									testID='download-progress-bar'
+									style={[
+										styles.progressTrack,
+										{ backgroundColor: theme.colors?.grey5 }
+									]}
+								>
+									<View
+										style={[
+											styles.progressFill,
+											{
+												backgroundColor: theme.colors?.primary,
+												width: `${progressPercent}%`
+											}
+										]}
+									/>
+								</View>
+								<Text testID='download-progress-label'>
+									{t('downloads.progress.percent', { percent: progressPercent })}
+								</Text>
+							</>
+						)}
 						{transferDetails && (
 							<Text testID='download-transfer-details' style={styles.transferDetails}>
 								{transferDetails}

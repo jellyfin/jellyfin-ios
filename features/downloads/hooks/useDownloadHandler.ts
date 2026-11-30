@@ -116,6 +116,8 @@ export const useDownloadHandler = (enabled = false) => {
 			download.progress = 0;
 			download.speedBytesPerSecond = 0;
 			download.etaSeconds = undefined;
+			download.bytesWritten = 0;
+			download.totalBytes = undefined;
 			downloadStore.update(download);
 
 			// Create the download folder if it doesn't exist
@@ -153,7 +155,8 @@ export const useDownloadHandler = (enabled = false) => {
 				download.uri,
 				{},
 				({ totalBytesExpectedToWrite, totalBytesWritten }) => {
-					if (totalBytesExpectedToWrite <= 0) return;
+					// Transcoded downloads may not report a size (-1), so only bytes and speed can be shown
+					const hasKnownSize = totalBytesExpectedToWrite > 0;
 
 					const now = Date.now();
 					const elapsedMs = Math.max(now - lastReportedAt, 1);
@@ -162,19 +165,22 @@ export const useDownloadHandler = (enabled = false) => {
 					const smoothedSpeed = download.speedBytesPerSecond > 0
 						? (download.speedBytesPerSecond * 0.7) + (instantaneousSpeed * 0.3)
 						: instantaneousSpeed;
-					const progress = Math.max(0, Math.min(1, totalBytesWritten / totalBytesExpectedToWrite));
+					const progress = hasKnownSize
+						? Math.max(0, Math.min(1, totalBytesWritten / totalBytesExpectedToWrite))
+						: 0;
 					const shouldUpdate =
-						progress >= 1 ||
-						progress - lastReportedProgress >= 0.01 ||
+						(hasKnownSize && (progress >= 1 || progress - lastReportedProgress >= 0.01)) ||
 						now - lastReportedAt >= MIN_PROGRESS_UPDATE_INTERVAL_MS;
 					if (!shouldUpdate) return;
 
 					lastReportedProgress = progress;
 					lastReportedAt = now;
 					lastWrittenBytes = totalBytesWritten;
+					download.bytesWritten = totalBytesWritten;
+					download.totalBytes = hasKnownSize ? totalBytesExpectedToWrite : undefined;
 					download.progress = progress;
 					download.speedBytesPerSecond = Math.max(0, smoothedSpeed);
-					if (download.speedBytesPerSecond > 0 && totalBytesWritten < totalBytesExpectedToWrite) {
+					if (hasKnownSize && download.speedBytesPerSecond > 0 && totalBytesWritten < totalBytesExpectedToWrite) {
 						download.etaSeconds = (totalBytesExpectedToWrite - totalBytesWritten) / download.speedBytesPerSecond;
 					} else {
 						download.etaSeconds = undefined;

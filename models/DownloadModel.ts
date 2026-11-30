@@ -46,6 +46,10 @@ export default class DownloadModel {
 	progress = 0
 	speedBytesPerSecond = 0
 	etaSeconds?: number
+	/** The number of bytes written for an in progress download. */
+	bytesWritten = 0
+	/** The expected download size in bytes, if reported by the server. */
+	totalBytes?: number
 	isNew = true
 	canPlay = false
 
@@ -85,6 +89,14 @@ export default class DownloadModel {
 	 */
 	get isComplete() {
 		return COMPLETE_STATUSES.includes(this.status);
+	}
+
+	/**
+	 * Returns true if the expected download size is known.
+	 * Transcoded downloads may not report a size, so progress cannot be calculated.
+	 */
+	get hasKnownSize() {
+		return typeof this.totalBytes === 'number' && this.totalBytes > 0;
 	}
 
 	/**

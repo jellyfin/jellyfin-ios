@@ -38,6 +38,8 @@ describe('DownloadListItem', () => {
 	it('should render correctly', () => {
 		model.status = DownloadStatus.Downloading;
 		model.progress = 0.42;
+		model.bytesWritten = 42 * 1024 * 1024;
+		model.totalBytes = 100 * 1024 * 1024;
 		model.speedBytesPerSecond = 1.5 * 1024 * 1024;
 		model.etaSeconds = 125;
 
@@ -61,6 +63,47 @@ describe('DownloadListItem', () => {
 		expect(queryByTestId('download-progress-bar')).not.toBeNull();
 
 		expect(queryByTestId('loading-indicator')).not.toBeNull();
+	});
+
+	it('should show bytes downloaded when the size is unknown', () => {
+		model.status = DownloadStatus.Downloading;
+		model.bytesWritten = 12 * 1024 * 1024;
+		model.totalBytes = undefined;
+		model.speedBytesPerSecond = 2 * 1024 * 1024;
+
+		const { getByTestId, queryByTestId } = render(
+			<DownloadListItem
+				item={model}
+				index={0}
+				actions={getDownloadItemActions(model)}
+				onAction={jest.fn()}
+				onSelect={jest.fn()}
+			/>
+		);
+
+		expect(queryByTestId('download-progress-bar')).toBeNull();
+		expect(queryByTestId('download-progress-label')).toBeNull();
+		expect(getByTestId('download-transfer-details')).toHaveTextContent('12 MB downloaded • 2.0 MB/s');
+		expect(queryByTestId('loading-indicator')).not.toBeNull();
+	});
+
+	it('should format long times remaining in hours', () => {
+		model.status = DownloadStatus.Downloading;
+		model.progress = 0.01;
+		model.totalBytes = 100 * 1024 * 1024 * 1024;
+		model.etaSeconds = 2 * 3600 + 30 * 60;
+
+		const { getByTestId } = render(
+			<DownloadListItem
+				item={model}
+				index={0}
+				actions={getDownloadItemActions(model)}
+				onAction={jest.fn()}
+				onSelect={jest.fn()}
+			/>
+		);
+
+		expect(getByTestId('download-transfer-details')).toHaveTextContent('2h 30m left');
 	});
 
 	it('should display the menu and handle presses', () => {
