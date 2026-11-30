@@ -113,6 +113,8 @@ const DownloadListItem: FC<DownloadListItemProps> = ({
 							<>
 								<View
 									testID='download-progress-bar'
+									accessibilityRole='progressbar'
+									accessibilityValue={{ min: 0, max: 100, now: progressPercent }}
 									style={[
 										styles.progressTrack,
 										{ backgroundColor: theme.colors?.grey5 }

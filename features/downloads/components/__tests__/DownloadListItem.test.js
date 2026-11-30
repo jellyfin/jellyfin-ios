@@ -60,7 +60,7 @@ describe('DownloadListItem', () => {
 		expect(getByTestId('subtitle')).toHaveTextContent('file name.mp4');
 		expect(getByTestId('download-progress-label')).toHaveTextContent('42%');
 		expect(getByTestId('download-transfer-details')).toHaveTextContent('1.5 MB/s • 2m 5s left');
-		expect(queryByTestId('download-progress-bar')).not.toBeNull();
+		expect(getByTestId('download-progress-bar')).toHaveProp('accessibilityValue', { min: 0, max: 100, now: 42 });
 
 		expect(queryByTestId('loading-indicator')).not.toBeNull();
 	});
