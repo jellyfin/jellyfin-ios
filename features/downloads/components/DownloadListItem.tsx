@@ -158,6 +158,7 @@ DownloadListItem.displayName = 'DownloadListItem';
 
 const styles = StyleSheet.create({
 	progressContainer: {
+		alignSelf: 'stretch',
 		marginTop: 6
 	},
 	progressTrack: {
