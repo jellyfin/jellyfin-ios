@@ -25,6 +25,7 @@ type Actions = {
 	add: (download: DownloadModel) => void,
 	delete: (download: DownloadModel) => boolean,
 	update: (download: DownloadModel) => void,
+	retry: (download: DownloadModel) => void,
 	reset: () => void
 };
 
@@ -188,6 +189,13 @@ export const useDownloadStore = create<State & Actions>()(
 					const downloads = new Map(_get().downloads)
 						.set(download.key, download);
 					_set({ downloads });
+				},
+				retry: (download) => {
+					// Only failed downloads can be retried
+					if (download.status !== DownloadStatus.Failed) return;
+
+					download.status = DownloadStatus.Pending;
+					_get().update(download);
 				},
 				reset: () => _set({ downloads: new Map() })
 			}), {

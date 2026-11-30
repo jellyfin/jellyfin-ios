@@ -224,4 +224,32 @@ describe('DownloadListItem', () => {
 
 		expect(queryByTestId('failed-icon')).not.toBeNull();
 	});
+
+	it('should retry failed downloads when pressed', () => {
+		const onAction = jest.fn();
+
+		model.status = DownloadStatus.Failed;
+
+		const { getByTestId, queryByTestId } = render(
+			<DownloadListItem
+				item={model}
+				index={0}
+				actions={getDownloadItemActions(model)}
+				onAction={onAction}
+				onSelect={jest.fn()}
+			/>
+		);
+
+		// Pressing the list item should retry
+		fireEvent.press(getByTestId('list-item'));
+		expect(onAction).toHaveBeenLastCalledWith(DownloadAction.Retry);
+		// The retry and delete menu actions should be available
+		expect(queryByTestId('retry')).not.toBeNull();
+		fireEvent.press(getByTestId('retry'));
+		expect(onAction).toHaveBeenLastCalledWith(DownloadAction.Retry);
+		expect(queryByTestId('delete')).not.toBeNull();
+		// Actions for completed downloads should not be available
+		expect(queryByTestId('play_in_app')).toBeNull();
+		expect(queryByTestId('open_in_files')).toBeNull();
+	});
 });
