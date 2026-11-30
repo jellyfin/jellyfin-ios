@@ -215,7 +215,17 @@ export const useDownloadHandler = (enabled = false) => {
 			console.error('[useDownloadHandler] Download failed', e);
 			Alert.alert(
 				t('alerts.downloadFailed.title'),
-				t('alerts.downloadFailed.description', { title: download.title })
+				t('alerts.downloadFailed.description', { title: download.title }),
+				[
+					{
+						text: t('common.ok'),
+						style: 'cancel'
+					},
+					{
+						text: t('common.retry'),
+						onPress: () => downloadStore.retry(download)
+					}
+				]
 			);
 
 			download.speedBytesPerSecond = 0;
