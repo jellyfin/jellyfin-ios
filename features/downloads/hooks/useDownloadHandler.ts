@@ -30,6 +30,7 @@ interface DownloadMetadata {
 
 // Configurable concurrent download limit
 const MAX_CONCURRENT_DOWNLOADS = 3;
+const MIN_PROGRESS_UPDATE_INTERVAL_MS = 750;
 // Media types that support the stream API for download/transcoding
 const STREAMING_MEDIA_TYPES: MediaType[] = [ MediaType.Audio, MediaType.Video ];
 
@@ -112,6 +113,11 @@ export const useDownloadHandler = (enabled = false) => {
 		try {
 			// Update the status
 			download.status = DownloadStatus.Downloading;
+			download.progress = 0;
+			download.speedBytesPerSecond = 0;
+			download.etaSeconds = undefined;
+			download.bytesWritten = 0;
+			download.totalBytes = undefined;
 			downloadStore.update(download);
 
 			// Create the download folder if it doesn't exist
@@ -141,18 +147,53 @@ export const useDownloadHandler = (enabled = false) => {
 
 			console.debug('[useDownloadHandler] downloading from url', downloadMetadata.url);
 
+			let lastReportedProgress = 0;
+			let lastReportedAt = Date.now();
+			let lastWrittenBytes = 0;
 			const resumable = FileSystem.createDownloadResumable(
 				downloadMetadata.url.toString(),
 				download.uri,
 				{},
-				(/*{ totalBytesWritten }*/) => {
-					// FIXME: We should save the download progress in the model for display
-					// but this needs throttling
+				({ totalBytesExpectedToWrite, totalBytesWritten }) => {
+					// Transcoded downloads may not report a size (-1), so only bytes and speed can be shown
+					const hasKnownSize = totalBytesExpectedToWrite > 0;
+
+					const now = Date.now();
+					const elapsedMs = Math.max(now - lastReportedAt, 1);
+					const writtenDelta = Math.max(totalBytesWritten - lastWrittenBytes, 0);
+					const instantaneousSpeed = writtenDelta / (elapsedMs / 1000);
+					const smoothedSpeed = download.speedBytesPerSecond > 0
+						? (download.speedBytesPerSecond * 0.7) + (instantaneousSpeed * 0.3)
+						: instantaneousSpeed;
+					const progress = hasKnownSize
+						? Math.max(0, Math.min(1, totalBytesWritten / totalBytesExpectedToWrite))
+						: 0;
+					const shouldUpdate =
+						(hasKnownSize && (progress >= 1 || progress - lastReportedProgress >= 0.01)) ||
+						now - lastReportedAt >= MIN_PROGRESS_UPDATE_INTERVAL_MS;
+					if (!shouldUpdate) return;
+
+					lastReportedProgress = progress;
+					lastReportedAt = now;
+					lastWrittenBytes = totalBytesWritten;
+					download.bytesWritten = totalBytesWritten;
+					download.totalBytes = hasKnownSize ? totalBytesExpectedToWrite : undefined;
+					download.progress = progress;
+					download.speedBytesPerSecond = Math.max(0, smoothedSpeed);
+					if (hasKnownSize && download.speedBytesPerSecond > 0 && totalBytesWritten < totalBytesExpectedToWrite) {
+						download.etaSeconds = (totalBytesExpectedToWrite - totalBytesWritten) / download.speedBytesPerSecond;
+					} else {
+						download.etaSeconds = undefined;
+					}
+					downloadStore.update(download);
 				}
 			);
 
 			// Download the file
 			await resumable.downloadAsync();
+			download.progress = 1;
+			download.speedBytesPerSecond = 0;
+			download.etaSeconds = undefined;
 			download.status = DownloadStatus.Complete;
 
 			// Report transcoding download has stopped so the server will cleanup temp files
@@ -174,9 +215,21 @@ export const useDownloadHandler = (enabled = false) => {
 			console.error('[useDownloadHandler] Download failed', e);
 			Alert.alert(
 				t('alerts.downloadFailed.title'),
-				t('alerts.downloadFailed.description', { title: download.title })
+				t('alerts.downloadFailed.description', { title: download.title }),
+				[
+					{
+						text: t('common.ok'),
+						style: 'cancel'
+					},
+					{
+						text: t('common.retry'),
+						onPress: () => downloadStore.retry(download)
+					}
+				]
 			);
 
+			download.speedBytesPerSecond = 0;
+			download.etaSeconds = undefined;
 			download.status = DownloadStatus.Failed;
 		} finally {
 			// Push the state update to the store

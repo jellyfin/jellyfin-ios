@@ -134,6 +134,8 @@ const DownloadScreen = () => {
 		switch (action) {
 			case DownloadAction.Delete:
 				return onDeleteItems([ item ]);
+			case DownloadAction.Retry:
+				return downloadStore.retry(item);
 			case DownloadAction.PlayInApp:
 				item.isNew = false;
 				downloadStore.update(item);
