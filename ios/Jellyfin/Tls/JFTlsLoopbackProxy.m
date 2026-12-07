@@ -43,6 +43,12 @@ static const NSUInteger JFLowWater = 1024 * 1024;
 
 @implementation JFTlsLoopbackProxy
 
+/// Requests of the current and of replaced sessions are kept together: task identifiers are only unique per session
+static NSValue *JFTaskKey(NSURLSessionTask *task)
+{
+  return [NSValue valueWithNonretainedObject:task];
+}
+
 + (instancetype)shared
 {
   static JFTlsLoopbackProxy *shared;
@@ -220,7 +226,7 @@ static const NSUInteger JFLowWater = 1024 * 1024;
 
   NSURLSessionDataTask *task = [self.session dataTaskWithRequest:request];
   exchange.task = task;
-  self.exchanges[@(task.taskIdentifier)] = exchange;
+  self.exchanges[JFTaskKey(task)] = exchange;
   [task resume];
 }
 
@@ -278,7 +284,7 @@ static const NSUInteger JFLowWater = 1024 * 1024;
   if (exchange.closed) return;
   exchange.closed = YES;
   if (exchange.task != nil) {
-    [self.exchanges removeObjectForKey:@(exchange.task.taskIdentifier)];
+    [self.exchanges removeObjectForKey:JFTaskKey(exchange.task)];
     [exchange.task cancel];
   }
   nw_connection_cancel(exchange.connection);
@@ -301,7 +307,7 @@ static const NSUInteger JFLowWater = 1024 * 1024;
     didReceiveResponse:(NSURLResponse *)response
      completionHandler:(void (^)(NSURLSessionResponseDisposition))completionHandler
 {
-  JFTlsProxyExchange *exchange = self.exchanges[@(dataTask.taskIdentifier)];
+  JFTlsProxyExchange *exchange = self.exchanges[JFTaskKey(dataTask)];
   if (exchange == nil || exchange.closed || ![response isKindOfClass:NSHTTPURLResponse.class]) {
     completionHandler(NSURLSessionResponseCancel);
     return;
@@ -334,7 +340,7 @@ static const NSUInteger JFLowWater = 1024 * 1024;
 
 - (void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)dataTask didReceiveData:(NSData *)data
 {
-  JFTlsProxyExchange *exchange = self.exchanges[@(dataTask.taskIdentifier)];
+  JFTlsProxyExchange *exchange = self.exchanges[JFTaskKey(dataTask)];
   if (exchange == nil || exchange.closed) return;
   [self send:data exchange:exchange];
   if (exchange.pending > JFHighWater && !exchange.suspended) {
@@ -345,9 +351,9 @@ static const NSUInteger JFLowWater = 1024 * 1024;
 
 - (void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task didCompleteWithError:(NSError *)error
 {
-  JFTlsProxyExchange *exchange = self.exchanges[@(task.taskIdentifier)];
+  JFTlsProxyExchange *exchange = self.exchanges[JFTaskKey(task)];
   if (exchange == nil) return;
-  [self.exchanges removeObjectForKey:@(task.taskIdentifier)];
+  [self.exchanges removeObjectForKey:JFTaskKey(task)];
   exchange.task = nil;
   if (error != nil) {
     NSLog(@"[JFTls] Player request to %@ failed: %@", task.originalRequest.URL.host, error.localizedDescription);
@@ -360,6 +366,16 @@ static const NSUInteger JFLowWater = 1024 * 1024;
   } else {
     [self complete:exchange];
   }
+}
+
+- (void)resetConnections
+{
+  // Resetting keeps HTTP/3 connections open: use a new session. Running streams finish on the old one.
+  dispatch_async(self.queue, ^{
+    NSURLSession *old = self.session;
+    self.session = [NSURLSession sessionWithConfiguration:old.configuration delegate:self delegateQueue:old.delegateQueue];
+    [old finishTasksAndInvalidate];
+  });
 }
 
 @end

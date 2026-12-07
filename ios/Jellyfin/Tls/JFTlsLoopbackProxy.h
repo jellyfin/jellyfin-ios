@@ -25,6 +25,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// The proxy URL for an https URL, or nil when the proxy is not available.
 - (nullable NSURL *)proxyURLForURL:(NSURL *)url;
 
+/// Makes later requests use new connections, so changed certificates are used.
+- (void)resetConnections;
+
 @end
 
 NS_ASSUME_NONNULL_END

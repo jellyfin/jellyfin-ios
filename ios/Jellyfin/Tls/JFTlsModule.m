@@ -10,6 +10,7 @@
 #import <React/RCTUtils.h>
 #import <UIKit/UIKit.h>
 
+#import "JFTlsLoopbackProxy.h"
 #import "JFTlsStore.h"
 
 /// JS access to the certificates of the app: NativeModules.JellyfinTls (see utils/Tls.ts).
@@ -28,6 +29,22 @@ static const NSUInteger JFMaxSnapshots = 20;
 @implementation JFTlsModule
 
 RCT_EXPORT_MODULE(JellyfinTls)
+
+/**
+ * Makes later requests use new connections after the certificates changed. Open connections were set up with the
+ * old certificates. Resetting a session is not enough: it keeps its HTTP/3 connections, so the sessions are replaced.
+ * React Native networking replaces its session before its next request (see JFTlsHooks). The web view cannot be
+ * reset this way: its connections stay open until the app is restarted.
+ */
+- (void)resetConnections
+{
+  [[JFTlsStore shared] renewConnections];
+  [[JFTlsLoopbackProxy shared] resetConnections];
+  @synchronized (self) {
+    [self.session finishTasksAndInvalidate];
+    self.session = nil;
+  }
+}
 
 + (BOOL)requiresMainQueueSetup
 {
@@ -64,6 +81,7 @@ RCT_EXPORT_METHOD(importCa:(NSString *)url base64:(NSString *)base64 resolve:(RC
   NSData *data = [[NSData alloc] initWithBase64EncodedString:base64 ?: @"" options:NSDataBase64DecodingIgnoreUnknownCharacters];
   NSError *error;
   NSArray *infos = data ? [[JFTlsStore shared] importCa:data endpoint:endpoint error:&error] : nil;
+  if (infos) [self resetConnections];
   if (infos) resolve(infos); else if (error) JFReject(reject, error); else reject(@"noCertificate", @"noCertificate", nil);
 }
 
@@ -72,6 +90,7 @@ RCT_EXPORT_METHOD(removeCa:(NSString *)url sha256:(NSString *)sha256 resolve:(RC
   NSString *endpoint = JFEndpoint(url, reject);
   if (!endpoint) return;
   [[JFTlsStore shared] removeCa:sha256 endpoint:endpoint];
+  [self resetConnections];
   resolve(nil);
 }
 
@@ -90,6 +109,7 @@ RCT_EXPORT_METHOD(importClientCertificate:(NSString *)url
   }
   NSError *error;
   NSDictionary *result = [[JFTlsStore shared] importClientCertificate:data password:password endpoint:endpoint error:&error];
+  if (result) [self resetConnections];
   if (result) resolve(result); else JFReject(reject, error);
 }
 
@@ -104,6 +124,7 @@ RCT_EXPORT_METHOD(removeClientCertificate:(NSString *)url resolve:(RCTPromiseRes
   NSString *endpoint = JFEndpoint(url, reject);
   if (!endpoint) return;
   [[JFTlsStore shared] removeClientCertificate:endpoint];
+  [self resetConnections];
   resolve(nil);
 }
 
@@ -142,6 +163,7 @@ RCT_EXPORT_METHOD(restore:(NSString *)url snapshot:(NSDictionary *)snapshot reso
     return;
   }
   [[JFTlsStore shared] restore:saved[@"snapshot"] endpoint:endpoint];
+  [self resetConnections];
   resolve(nil);
 }
 
@@ -150,12 +172,14 @@ RCT_EXPORT_METHOD(clearEndpoint:(NSString *)url resolve:(RCTPromiseResolveBlock)
   NSString *endpoint = JFEndpoint(url, reject);
   if (!endpoint) return;
   [[JFTlsStore shared] clearEndpoint:endpoint];
+  [self resetConnections];
   resolve(nil);
 }
 
 RCT_EXPORT_METHOD(clearAll:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
 {
   [[JFTlsStore shared] clearAll];
+  [self resetConnections];
   resolve(nil);
 }
 

@@ -91,6 +91,13 @@ typedef void (^JFTlsChallengeCompletion)(NSURLSessionAuthChallengeDisposition di
 /// YES when the endpoint has any CA or client certificate.
 - (BOOL)hasConfigurationForEndpoint:(NSString *)endpoint;
 
+/**
+ * Changes each time renewConnections is called. Sessions that are shared with other code compare it before a request
+ * and replace themselves when it changed: resetting a session does not close its HTTP/3 connections.
+ */
+@property (atomic, readonly) NSUInteger connectionGeneration;
+- (void)renewConnections;
+
 @end
 
 NS_ASSUME_NONNULL_END

@@ -46,6 +46,7 @@ static IMP JFReplaceMethod(Class cls, SEL selector, id block, const char *types)
   dispatch_once(&once, ^{
     [self hookWebView];
     [self hookURLSessionDelegate:NSClassFromString(@"RCTHTTPRequestHandler")];
+    [self hookRequestHandlerSession];
     // Downloads (expo-file-system)
     [self hookURLSessionDelegate:NSClassFromString(@"EXSessionTaskDispatcher")];
     [self hookAVURLAsset];
@@ -99,6 +100,43 @@ static IMP JFReplaceMethod(Class cls, SEL selector, id block, const char *types)
       ((void (*)(id, SEL, NSURLSession *, NSURLSessionTask *, NSError *))originalComplete)(self, completeSelector, session, task, error);
     }
   }, "v@:@@@");
+}
+
+/**
+ * React Native networking keeps one NSURLSession. After the certificates change it is replaced before the next request:
+ * its open connections (HTTP/3 too) were set up with the old certificates. Requests that are running finish on the old
+ * session. Images send requests from another queue, so the old session is only invalidated a while later: a request
+ * that read it just before the swap can still create its task.
+ */
++ (void)hookRequestHandlerSession
+{
+  Class cls = NSClassFromString(@"RCTHTTPRequestHandler");
+  Ivar ivar = cls ? class_getInstanceVariable(cls, "_session") : NULL;
+  if (ivar == NULL) {
+    NSLog(@"[JFTls] RCTHTTPRequestHandler session not found, removed certificates may work until the app restarts");
+    return;
+  }
+  static const void *generationKey = &generationKey;
+  SEL selector = NSSelectorFromString(@"sendRequest:withDelegate:");
+  __block IMP original = NULL;
+  original = JFReplaceMethod(cls, selector, ^id(id self, NSURLRequest *request, id delegate) {
+    @synchronized (self) {
+      NSUInteger generation = [JFTlsStore shared].connectionGeneration;
+      NSNumber *seen = objc_getAssociatedObject(self, generationKey);
+      NSURLSession *old = object_getIvar(self, ivar);
+      if (seen != nil && seen.unsignedIntegerValue != generation && old != nil) {
+        NSURLSession *fresh = [NSURLSession sessionWithConfiguration:old.configuration
+                                                            delegate:self
+                                                       delegateQueue:old.delegateQueue];
+        object_setIvar(self, ivar, fresh);
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(10 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+          [old finishTasksAndInvalidate];
+        });
+      }
+      objc_setAssociatedObject(self, generationKey, @(generation), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    return ((id (*)(id, SEL, NSURLRequest *, id))original)(self, selector, request, delegate);
+  }, "@@:@@");
 }
 
 + (void)hookAVURLAsset

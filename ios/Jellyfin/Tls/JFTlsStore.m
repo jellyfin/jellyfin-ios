@@ -27,6 +27,7 @@ static NSString *const JFTlsDefaultsSuite = @"tls_servers";
 static const double JFTlsRejectionDelay = 10;
 
 @interface JFTlsStore ()
+@property (atomic, readwrite) NSUInteger connectionGeneration;
 @property (nonatomic, strong) NSUserDefaults *defaults;
 @property (nonatomic, strong) NSURL *caDirectory;
 /// endpoint -> @{ @"identity": SecIdentityRef, @"chain": NSArray<SecCertificateRef> (without the leaf) }
@@ -760,6 +761,15 @@ static BOOL JFDerTbsFields(NSData *der, const uint8_t **issuer, size_t *issuerLe
                                                             persistence:NSURLCredentialPersistenceNone];
   completion(NSURLSessionAuthChallengeUseCredential, credential);
   return YES;
+}
+
+#pragma mark - Connections
+
+- (void)renewConnections
+{
+  @synchronized (self) {
+    self.connectionGeneration += 1;
+  }
 }
 
 @end
