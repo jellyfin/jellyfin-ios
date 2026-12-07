@@ -22,6 +22,13 @@ import Colors from '../constants/Colors';
 import { Screens } from '../constants/Screens';
 import { useStores } from '../hooks/useStores';
 import { getIconName } from '../utils/Icons';
+import { findTlsProblem, getTlsMessageValues } from '../utils/Tls';
+
+class StaleLoadError extends Error {}
+
+const ignoreStaleLoad = error => {
+	if (!(error instanceof StaleLoadError)) console.warn(error);
+};
 
 const HomeScreen = () => {
 	const { rootStore, serverStore, mediaStore, settingStore } = useStores();
@@ -32,6 +39,9 @@ const HomeScreen = () => {
 
 	const [ isLoading, setIsLoading ] = useState(true);
 	const [ httpErrorStatus, setHttpErrorStatus ] = useState(null);
+	// Certificate problem that made the web view fail: { message, issuer }
+	const [ tlsError, setTlsError ] = useState(null);
+	const loadStartTime = useRef(0);
 
 	const webview = useRef(null);
 
@@ -99,6 +109,22 @@ const HomeScreen = () => {
 		}
 	}, [ rootStore.isReloadRequired ]);
 
+	/**
+	 * The certificate problem of this load that explains a failed load or an HTTP error, or null.
+	 * The state is the one of onError (code) or onHttpError (statusCode).
+	 */
+	const findTlsError = async (state) => {
+		const since = loadStartTime.current;
+		const tls = await findTlsProblem(serverStore.servers[settingStore.activeServer]?.urlString, {
+			since,
+			code: state?.code,
+			statusCode: state?.statusCode
+		});
+		// A new load started while the problem was read: its result does not belong to it
+		if (since !== loadStartTime.current) throw new StaleLoadError();
+		return tls && { message: tls.message, values: getTlsMessageValues(tls.problem, t('common.unknown')) };
+	};
+
 	useEffect(() => {
 		if (httpErrorStatus) {
 			const errorCode = httpErrorStatus.description || httpErrorStatus.statusCode;
@@ -107,8 +133,12 @@ const HomeScreen = () => {
 					name: 'cloud-off',
 					type: 'material'
 				},
-				heading: t([ `home.errors.${errorCode}.heading`, 'home.errors.http.heading' ]),
-				message: t([ `home.errors.${errorCode}.description`, 'home.errors.http.description' ]),
+				heading: httpErrorStatus.tlsError ?
+					t('home.errors.tls.heading') :
+					t([ `home.errors.${errorCode}.heading`, 'home.errors.http.heading' ]),
+				message: httpErrorStatus.tlsError ?
+					t(`home.errors.tls.${httpErrorStatus.tlsError.message}`, httpErrorStatus.tlsError.values) :
+					t([ `home.errors.${errorCode}.description`, 'home.errors.http.description' ]),
 				details: [
 					t('home.errorCode', { errorCode }),
 					t('home.errorUrl', { url: httpErrorStatus.url })
@@ -177,8 +207,12 @@ const HomeScreen = () => {
 									name: 'cloud-off',
 									type: 'material'
 								}}
-								heading={t([ `home.errors.${errorCode}.heading`, 'home.errors.offline.heading' ])}
-								message={t([ `home.errors.${errorCode}.description`, 'home.errors.offline.description' ])}
+								heading={tlsError ?
+									t('home.errors.tls.heading') :
+									t([ `home.errors.${errorCode}.heading`, 'home.errors.offline.heading' ])}
+								message={tlsError ?
+									t(`home.errors.tls.${tlsError.message}`, tlsError.values) :
+									t([ `home.errors.${errorCode}.description`, 'home.errors.offline.description' ])}
 								details={[
 									t('home.errorCode', { errorCode }),
 									t('home.errorUrl', { url: server.urlString })
@@ -196,14 +230,23 @@ const HomeScreen = () => {
 						// Update state on loading error
 						onError={({ nativeEvent: state }) => {
 							console.warn('Error', state);
+							findTlsError(state).then(setTlsError).catch(ignoreStaleLoad);
 						}}
 						onHttpError={({ nativeEvent: state }) => {
 							console.warn('HTTP Error', state);
-							setHttpErrorStatus(state);
+							findTlsError(state)
+								.catch(error => {
+									if (error instanceof StaleLoadError) throw error;
+									return null;
+								})
+								.then(problem => setHttpErrorStatus({ ...state, tlsError: problem }))
+								.catch(ignoreStaleLoad);
 						}}
 						onLoadStart={() => {
 							setIsLoading(true);
 							setHttpErrorStatus(null);
+							setTlsError(null);
+							loadStartTime.current = Date.now();
 						}}
 						// Update state when loading is complete
 						onLoadEnd={() => {

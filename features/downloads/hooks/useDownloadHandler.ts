@@ -19,6 +19,7 @@ import { useStores } from '../../../hooks/useStores';
 import type DownloadModel from '../../../models/DownloadModel';
 import { getDeviceProfile } from '../../../utils/Device';
 import { ensurePathExists } from '../../../utils/File';
+import { describeTlsFailure } from '../../../utils/TlsPrompts';
 import { DownloadStatus } from '../constants/DownloadStatus';
 import { getContainerExtension } from '../utils/file';
 import { toDownloadProfile } from '../utils/profile';
@@ -108,6 +109,9 @@ export const useDownloadHandler = (enabled = false) => {
 
 	const downloadFile = useCallback(async (download: DownloadModel) => {
 		console.debug('[useDownloadHandler] downloading "%s"', download.item.Name || download.item.Path);
+		// Certificate problems before this download do not explain its failure
+		const startTime = Date.now();
+		let statusCode: number | undefined;
 
 		try {
 			// Update the status
@@ -152,7 +156,13 @@ export const useDownloadHandler = (enabled = false) => {
 			);
 
 			// Download the file
-			await resumable.downloadAsync();
+			const result = await resumable.downloadAsync();
+			// The download does not fail on error responses, the file then contains the error page
+			if (result && result.status >= 400) {
+				statusCode = result.status;
+				await FileSystem.deleteAsync(result.uri, { idempotent: true }).catch(console.warn);
+				throw new Error(`Error response status [${result.status}]`);
+			}
 			download.status = DownloadStatus.Complete;
 
 			// Report transcoding download has stopped so the server will cleanup temp files
@@ -172,9 +182,10 @@ export const useDownloadHandler = (enabled = false) => {
 			}
 		} catch (e) {
 			console.error('[useDownloadHandler] Download failed', e);
+			const tls = await describeTlsFailure(t, download.serverUrl, { since: startTime, statusCode });
 			Alert.alert(
 				t('alerts.downloadFailed.title'),
-				t('alerts.downloadFailed.description', { title: download.title })
+				t('alerts.downloadFailed.description', { title: download.title }) + (tls ? `\n\n${tls.message}` : '')
 			);
 
 			download.status = DownloadStatus.Failed;

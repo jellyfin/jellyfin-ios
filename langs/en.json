@@ -61,6 +61,18 @@
             "heading": "Server is invalid",
             "description": "Something has happened and the saved server information is invalid. Try removing the server from Settings and add it again."
         },
+        "tls": {
+            "heading": "Certificate problem",
+            "tlsUntrusted": "The server certificate is not trusted (issued by {{issuer}}). Import its CA certificate in Settings › Certificates.",
+            "tlsExpired": "The server certificate expired on {{date}}. The server administrator must renew it.",
+            "tlsNotYetValid": "The server certificate is only valid from {{date}}. Check the date and time of this device.",
+            "tlsHostnameMismatch": "The server certificate is not valid for this address. Use the address the certificate was issued for.",
+            "tlsRejectedByIos": "iOS does not accept the server certificate: {{reason}}. iOS requires certificates valid for at most 825 days, with the server address in the Subject Alternative Name and a key of at least 2048 bits (RSA).",
+            "tlsClientCertificateUnavailable": "The client certificate could not be loaded. Import it again in Settings › Certificates.",
+            "tlsClientCertificateExpired": "The client certificate expired on {{date}}. Import a new one in Settings › Certificates.",
+            "tlsClientCertificateRequired": "The server requires a client certificate. Import it in Settings › Certificates.",
+            "tlsClientCertificateRejected": "The server rejected the client certificate. Import another one in Settings › Certificates."
+        },
         "offline": {
             "heading": "Server offline?",
             "description": "Error contacting Jellyfin server."

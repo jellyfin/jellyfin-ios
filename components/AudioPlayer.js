@@ -9,12 +9,16 @@
 import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
 import { Audio, InterruptionModeAndroid, InterruptionModeIOS } from 'expo-av';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert } from 'react-native';
 
 import { useStores } from '../hooks/useStores';
 import { msToTicks } from '../utils/Time';
+import { describeTlsFailure } from '../utils/TlsPrompts';
 
 const AudioPlayer = () => {
 	const { mediaStore } = useStores();
+	const { t } = useTranslation();
 
 	const [ player, setPlayer ] = useState();
 
@@ -73,9 +77,15 @@ const AudioPlayer = () => {
 		};
 
 		if (mediaStore.type === MediaType.Audio) {
+			const since = Date.now();
 			createPlayer({
 				uri: mediaStore.uri,
 				positionMillis: mediaStore.getPositionMillis()
+			}).catch(async error => {
+				console.error('[AudioPlayer] Unable to play', error);
+				// Explain the failure when a certificate problem caused it
+				const tls = await describeTlsFailure(t, mediaStore.uri, { since });
+				if (tls) Alert.alert(tls.heading, tls.message);
 			});
 		}
 	}, [ mediaStore.type, mediaStore.uri ]);

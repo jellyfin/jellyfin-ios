@@ -9,15 +9,20 @@
 import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
 import { Audio, InterruptionModeAndroid, InterruptionModeIOS, Video, VideoFullscreenUpdate } from 'expo-av';
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 
 import { useStores } from '../hooks/useStores';
 import { msToTicks } from '../utils/Time';
+import { describeTlsFailure } from '../utils/TlsPrompts';
 
 const VideoPlayer = () => {
 	const { rootStore, mediaStore } = useStores();
+	const { t } = useTranslation();
 
 	const player = useRef(null);
+	// Start of the last load, certificate problems of earlier loads do not explain its errors
+	const loadStartTime = useRef(0);
 	// Local player fullscreen state
 	const [ isPresenting, setIsPresenting ] = useState(false);
 	const [ isDismissing, setIsDismissing ] = useState(false);
@@ -35,6 +40,7 @@ const VideoPlayer = () => {
 	useEffect(() => {
 		if (mediaStore.type === MediaType.Video) {
 			rootStore.set({ didPlayerCloseManually: true });
+			loadStartTime.current = Date.now();
 			player.current?.loadAsync({
 				uri: mediaStore.uri
 			}, {
@@ -126,7 +132,9 @@ const VideoPlayer = () => {
 			}}
 			onError={e => {
 				console.error(e);
-				Alert.alert(e);
+				describeTlsFailure(t, mediaStore.uri, { since: loadStartTime.current })
+					.then(tls => (tls ? Alert.alert(tls.heading, tls.message) : Alert.alert(e)))
+					.catch(() => Alert.alert(e));
 			}}
 		/>
 	);
