@@ -6,9 +6,11 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+#import <AVFoundation/AVFoundation.h>
 #import <WebKit/WebKit.h>
 #import <objc/runtime.h>
 
+#import "JFTlsLoopbackProxy.h"
 #import "JFTlsStore.h"
 
 /**
@@ -16,6 +18,8 @@
  * - react-native-webview (WKWebView navigation delegate)
  * - React Native networking (fetch, XHR, axios / Jellyfin SDK, images)
  * - Downloads (expo-file-system)
+ * - AVURLAsset (expo-av native player): AVFoundation does not pass TLS challenges of https URLs to the app, so
+ *   assets of servers with certificates are loaded through JFTlsLoopbackProxy.
  *
  * The hooks are installed at load time, so node_modules stays unchanged.
  */
@@ -44,6 +48,7 @@ static IMP JFReplaceMethod(Class cls, SEL selector, id block, const char *types)
     [self hookURLSessionDelegate:NSClassFromString(@"RCTHTTPRequestHandler")];
     // Downloads (expo-file-system)
     [self hookURLSessionDelegate:NSClassFromString(@"EXSessionTaskDispatcher")];
+    [self hookAVURLAsset];
   });
 }
 
@@ -94,6 +99,20 @@ static IMP JFReplaceMethod(Class cls, SEL selector, id block, const char *types)
       ((void (*)(id, SEL, NSURLSession *, NSURLSessionTask *, NSError *))originalComplete)(self, completeSelector, session, task, error);
     }
   }, "v@:@@@");
+}
+
++ (void)hookAVURLAsset
+{
+  SEL selector = @selector(initWithURL:options:);
+  __block IMP original = NULL;
+  original = JFReplaceMethod(AVURLAsset.class, selector, ^id(id self, NSURL *url, NSDictionary *options) {
+    NSString *endpoint = [JFTlsStore endpointForURL:url];
+    if (endpoint != nil && [[JFTlsStore shared] hasConfigurationForEndpoint:endpoint]) {
+      NSURL *proxied = [[JFTlsLoopbackProxy shared] proxyURLForURL:url];
+      if (proxied != nil) url = proxied;
+    }
+    return ((id (*)(id, SEL, NSURL *, NSDictionary *))original)(self, selector, url, options);
+  }, "@@:@@");
 }
 
 @end
