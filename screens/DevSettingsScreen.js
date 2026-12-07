@@ -7,17 +7,27 @@
  */
 
 import React, { useContext } from 'react';
-import { FlatList, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Alert, FlatList, StyleSheet } from 'react-native';
 import { ThemeContext } from 'react-native-elements';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ButtonListItem from '../components/ButtonListItem';
 import SwitchListItem from '../components/SwitchListItem';
 import { Screens } from '../constants/Screens';
 import { useStores } from '../hooks/useStores';
+import { isTlsSupported, Tls } from '../utils/Tls';
 
 const DevSettingsScreen = () => {
 	const { rootStore, settingStore } = useStores();
 	const { theme } = useContext(ThemeContext);
+	const { t } = useTranslation();
+
+	const clearCertificates = async () => {
+		await Tls.clearAll();
+		rootStore.set({ isReloadRequired: true });
+		Alert.alert(t('tls.clear'), t('tls.cleared'));
+	};
 
 	return (
 		<SafeAreaView
@@ -46,6 +56,17 @@ const DevSettingsScreen = () => {
 				renderItem={SwitchListItem}
 				showsVerticalScrollIndicator={false}
 				contentContainerStyle={styles.listContainer}
+				ListFooterComponent={isTlsSupported() ? (
+					<ButtonListItem
+						index={1}
+						item={{
+							key: 'clear-certificates-button',
+							title: t('tls.clear'),
+							titleStyle: { color: theme.colors.error },
+							onPress: clearCertificates
+						}}
+					/>
+				) : null}
 			/>
 		</SafeAreaView>
 	);

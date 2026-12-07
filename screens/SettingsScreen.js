@@ -23,7 +23,9 @@ import SwitchListItem from '../components/SwitchListItem';
 import Links from '../constants/Links';
 import { Screens } from '../constants/Screens';
 import { useStores } from '../hooks/useStores';
+import { useServerStore } from '../stores/ServerStore';
 import { isSystemThemeSupported } from '../utils/Device';
+import { forgetServerCertificates, isTlsSupported, Tls } from '../utils/Tls';
 
 const SettingsScreen = () => {
 	const { rootStore, serverStore, settingStore, mediaStore, downloadStore } = useStores();
@@ -55,8 +57,11 @@ const SettingsScreen = () => {
 				{
 					text: t('alerts.deleteServer.confirm'),
 					onPress: () => {
-						// Remove the server
+						// Remove the server and the certificates only it used
+						const removed = serverStore.servers[index]?.url;
 						serverStore.removeServer(index);
+						forgetServerCertificates(removed, useServerStore.getState().servers)
+							.catch(console.warn);
 					},
 					style: 'destructive'
 				}
@@ -84,6 +89,7 @@ const SettingsScreen = () => {
 						downloadStore.reset();
 						serverStore.reset();
 						settingStore.reset();
+						Tls.clearAll().catch(console.warn);
 						rootStore.reset();
 
 						AsyncStorage.clear();
@@ -196,6 +202,17 @@ const SettingsScreen = () => {
 					title: t('headings.addServer'),
 					onPress: onAddServer
 				}],
+				renderItem: ButtonListItem
+			},
+			{
+				title: t('tls.certificates'),
+				hideHeader: true,
+				// Certificates of the active server, only supported on iOS
+				data: isTlsSupported() && serverStore.servers.length > 0 ? [{
+					key: 'certificates-button',
+					title: t('tls.certificates'),
+					onPress: () => navigation.navigate(Screens.CertificatesScreen)
+				}] : [],
 				renderItem: ButtonListItem
 			},
 			{

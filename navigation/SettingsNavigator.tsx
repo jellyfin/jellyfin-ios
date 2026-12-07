@@ -11,12 +11,14 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screens } from '../constants/Screens';
+import CertificatesScreen from '../screens/CertificatesScreen';
 import DevSettingsScreen from '../screens/DevSettingsScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 
 export type SettingsStackParams = {
 	[Screens.SettingsScreen]: undefined;
 	[Screens.DevSettingsScreen]: undefined;
+	[Screens.CertificatesScreen]: undefined;
 };
 
 const SettingsStack = createStackNavigator<SettingsStackParams>();
@@ -38,6 +40,13 @@ const SettingsNavigator = () => {
 				component={DevSettingsScreen}
 				options={{
 					title: 'Developers, Developers, Developers!'
+				}}
+			/>
+			<SettingsStack.Screen
+				name={Screens.CertificatesScreen}
+				component={CertificatesScreen}
+				options={{
+					title: t('tls.certificates')
 				}}
 			/>
 		</SettingsStack.Navigator>

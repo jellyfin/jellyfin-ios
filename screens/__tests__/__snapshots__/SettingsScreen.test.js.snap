@@ -38,6 +38,12 @@ exports[`SettingsScreen should render correctly 1`] = `
           "title": "Add Server",
         },
         Object {
+          "data": Array [],
+          "hideHeader": true,
+          "renderItem": [Function],
+          "title": "Certificates",
+        },
+        Object {
           "data": Array [
             Object {
               "key": "keep-awake-switch",
@@ -210,7 +216,7 @@ exports[`SettingsScreen should render correctly 1`] = `
         0,
         2,
         5,
-        9,
+        7,
       ]
     }
   >
@@ -364,6 +370,14 @@ exports[`SettingsScreen should render correctly 1`] = `
           }
         />
       </View>
+      <View
+        onLayout={[Function]}
+        style={null}
+      />
+      <View
+        onLayout={[Function]}
+        style={null}
+      />
       <View
         onLayout={[Function]}
         style={null}
@@ -663,37 +677,6 @@ exports[`SettingsScreen should render correctly 1`] = `
             />
           </View>
         </View>
-      </View>
-      <View
-        onLayout={[Function]}
-        style={null}
-      >
-        <View
-          style={
-            Object {
-              "marginBottom": 15,
-            }
-          }
-        />
-      </View>
-      <View
-        onLayout={[Function]}
-        style={null}
-      >
-        <Text
-          style={
-            Object {
-              "backgroundColor": undefined,
-              "color": "#43484d",
-              "fontWeight": "600",
-              "marginBottom": 1,
-              "paddingHorizontal": 15,
-              "paddingVertical": 8,
-            }
-          }
-        >
-          Playback
-        </Text>
       </View>
       <View
         style={

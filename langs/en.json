@@ -180,6 +180,7 @@
     "clientImportDescription": "Import a .p12 or .pfx file that contains the certificate and its private key.",
     "clientRemove": "Stop using this client certificate for {{endpoint}}?",
     "remove": "Remove",
+    "removeRestart": "Restart the app afterwards: the server pages that are open keep using their current connection until then.",
     "fingerprint": "SHA-256 {{fingerprint}}",
     "check": {
       "title": "Server Check Failed",

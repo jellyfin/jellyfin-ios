@@ -16,6 +16,7 @@ exports[`DevSettingsScreen should render correctly 1`] = `
   }
 >
   <RCTScrollView
+    ListFooterComponent={null}
     contentContainerStyle={
       Object {
         "marginTop": 1,
