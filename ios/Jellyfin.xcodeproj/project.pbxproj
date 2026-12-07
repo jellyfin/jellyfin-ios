@@ -13,6 +13,7 @@
 		1DDC4A70CCEF8020650385C9 /* JFTlsModule.m in Sources */ = {isa = PBXBuildFile; fileRef = C36227C4AF34943BB8B356BB /* JFTlsModule.m */; };
 		2C12A4B19C954DC0A8B0A1A1 /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2CFF3463DF4D8CB087A118 /* noop-file.swift */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
+		8E03CCBEDADAA71EE8CE27F2 /* JFTlsHooks.m in Sources */ = {isa = PBXBuildFile; fileRef = A994DA519D14874604C9B767 /* JFTlsHooks.m */; };
 		96905EF65AED1B983A6B3ABC /* libPods-Jellyfin.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 58EEBF8E8E6FB1BC6CAF49B5 /* libPods-Jellyfin.a */; };
 		A9FAF1392D78B03C0071152B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9FAF1382D78B03C0071152B /* SwiftUI.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */; };
@@ -34,6 +35,7 @@
 		6C2E3173556A471DD304B334 /* Pods-Jellyfin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Jellyfin.debug.xcconfig"; path = "Target Support Files/Pods-Jellyfin/Pods-Jellyfin.debug.xcconfig"; sourceTree = "<group>"; };
 		7A4D352CD337FB3A3BF06240 /* Pods-Jellyfin.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Jellyfin.release.xcconfig"; path = "Target Support Files/Pods-Jellyfin/Pods-Jellyfin.release.xcconfig"; sourceTree = "<group>"; };
 		96DF77F0B1C032A427DC472D /* JFTlsStore.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = JFTlsStore.m; sourceTree = "<group>"; };
+		A994DA519D14874604C9B767 /* JFTlsHooks.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = JFTlsHooks.m; sourceTree = "<group>"; };
 		A9FAF1382D78B03C0071152B /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Jellyfin/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
@@ -143,6 +145,7 @@
 			children = (
 				4F6E538F941C125CFCA61492 /* JFTlsStore.h */,
 				96DF77F0B1C032A427DC472D /* JFTlsStore.m */,
+				A994DA519D14874604C9B767 /* JFTlsHooks.m */,
 				C36227C4AF34943BB8B356BB /* JFTlsModule.m */,
 			);
 			name = Tls;
@@ -313,6 +316,7 @@
 				B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */,
 				2C12A4B19C954DC0A8B0A1A1 /* noop-file.swift in Sources */,
 				C7A0AF7E6F426309479094F3 /* JFTlsStore.m in Sources */,
+				8E03CCBEDADAA71EE8CE27F2 /* JFTlsHooks.m in Sources */,
 				1DDC4A70CCEF8020650385C9 /* JFTlsModule.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
