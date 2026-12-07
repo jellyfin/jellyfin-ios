@@ -4,12 +4,13 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { useNavigation } from '@react-navigation/native';
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { Icon, Text, ThemeContext } from 'react-native-elements';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ServerCertificates from '../components/ServerCertificates';
 import ServerInput from '../components/ServerInput';
 import { Screens } from '../constants/Screens';
 import { useStores } from '../hooks/useStores';
@@ -20,6 +21,8 @@ const AddServerScreen = () => {
 	const { t } = useTranslation();
 	const { settingStore } = useStores();
 	const { theme } = useContext(ThemeContext);
+	const [ host, setHost ] = useState('');
+	const [ checkCount, setCheckCount ] = useState(0);
 
 	return (
 		<KeyboardAvoidingView
@@ -68,7 +71,10 @@ const AddServerScreen = () => {
 							</View>
 						}
 						placeholder='https://jellyfin.org'
+						onHostChange={setHost}
+						onError={() => setCheckCount(count => count + 1)}
 					/>
+					<ServerCertificates host={host} checkCount={checkCount} />
 				</View>
 			</SafeAreaView>
 		</KeyboardAvoidingView>

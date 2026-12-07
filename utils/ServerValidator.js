@@ -7,6 +7,7 @@
 import normalizeUrl from 'normalize-url';
 
 import { fetchWithTimeout } from './Fetch';
+import { findTlsProblem, isHttps, Tls } from './Tls';
 
 const TIMEOUT_DURATION = 5000; // timeout request after 5s
 
@@ -36,7 +37,9 @@ export const fetchServerInfo = async (server = {}) => {
 	const responseJson = await fetchWithTimeout(infoUrl, TIMEOUT_DURATION)
 		.then(response => {
 			if (!response.ok) {
-				throw new Error(`Error response status [${response.status}] received from ${infoUrl}`);
+				const error = new Error(`Error response status [${response.status}] received from ${infoUrl}`);
+				error.status = response.status;
+				throw error;
 			}
 			return response.json();
 		});
@@ -77,6 +80,13 @@ export const validateServer = async (server = {}) => {
 		};
 	}
 
+	const serverUrl = getServerUrl(server);
+	const https = isHttps(serverUrl);
+	if (https) {
+		// Only problems of this attempt explain why it failed
+		await Tls.clearProblem(serverUrl);
+	}
+
 	try {
 		const responseJson = await fetchServerInfo(server);
 		const isValid = responseJson.ProductName === 'Jellyfin Server';
@@ -88,6 +98,14 @@ export const validateServer = async (server = {}) => {
 		}
 		return answer;
 	} catch (err) {
+		const tls = await findTlsProblem(serverUrl, { statusCode: err.status });
+		if (tls) {
+			return {
+				isValid: false,
+				message: tls.message,
+				tlsProblem: tls.problem
+			};
+		}
 		return {
 			isValid: false,
 			message: 'noConnection'

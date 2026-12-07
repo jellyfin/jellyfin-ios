@@ -27,7 +27,16 @@
       "empty": "$t(addServer.address) cannot be empty",
       "invalid": "$t(addServer.address) is invalid",
       "invalidProduct": "Not a Jellyfin server",
-      "noConnection": "Could not connect to server"
+      "noConnection": "Could not connect to server",
+      "tlsUntrusted": "The server certificate is not trusted (issued by {{issuer}})",
+      "tlsExpired": "The server certificate expired on {{date}}",
+      "tlsNotYetValid": "The server certificate is only valid from {{date}}. Check the date and time of this device.",
+      "tlsHostnameMismatch": "The server certificate is not valid for this address",
+      "tlsRejectedByIos": "iOS does not accept the server certificate: {{reason}}",
+      "tlsClientCertificateRequired": "The server requires a client certificate",
+      "tlsClientCertificateUnavailable": "The client certificate could not be loaded, import it again",
+      "tlsClientCertificateExpired": "The client certificate expired on {{date}}",
+      "tlsClientCertificateRejected": "The server rejected the client certificate"
     }
   },
   "downloads": {
@@ -107,6 +116,102 @@
       "title": "Reset Application",
       "description": "Are you sure you want to reset all settings?",
       "confirm": "Reset"
+    }
+  },
+  "tls": {
+    "fromFile": "From File",
+    "fromUrl": "From URL",
+    "importCa": {
+      "title": "Untrusted Certificate",
+      "description": "The certificate of {{endpoint}} is not trusted (issued by {{issuer}}). Import the CA certificate (.pem, .crt, .cer or .der) to trust it for this server only. Certificates installed as a profile in the iOS Settings are always trusted."
+    },
+    "importClient": {
+      "title": "Client Certificate",
+      "description": "{{endpoint}} requires a client certificate. Import a .p12 or .pfx file that contains the certificate and its private key.",
+      "rejected": "{{endpoint}} rejected the client certificate. Import a different .p12 or .pfx file?",
+      "unavailable": "The client certificate of {{endpoint}} could not be loaded. Import the .p12 or .pfx file again.",
+      "expired": "The client certificate for {{endpoint}} expired on {{date}}. Import a new .p12 or .pfx file?"
+    },
+    "url": {
+      "title": "Import from URL",
+      "description": "Address of the certificate file"
+    },
+    "password": {
+      "title": "Password",
+      "description": "Enter the password for {{name}}",
+      "retry": "Wrong password for {{name}}, try again"
+    },
+    "caInsteadOfClient": {
+      "title": "CA Certificate",
+      "description": "{{name}} contains a CA certificate, not a client certificate. Client certificates are .p12 or .pfx files.\n\nTrust this CA certificate for {{endpoint}}?"
+    },
+    "containedCa": {
+      "title": "CA Certificate in the File",
+      "description": "The file also contains the CA certificates:\n{{subjects}}\n\nTrust them for {{endpoint}}? Only needed when they also issued the server certificate.",
+      "trust": "Trust",
+      "skip": "Don't Trust"
+    },
+    "errors": {
+      "title": "Import Failed",
+      "noCertificate": "This file contains no CA certificate. CA certificates are .pem, .crt, .cer or .der files.",
+      "unrecognized": "This file is not recognized. Client certificates must be a .p12 or .pfx file.",
+      "pkcs12NotCa": "This is a client certificate file (.p12 or .pfx). Import it as the client certificate.",
+      "noPrivateKey": "This file does not contain a private key with its certificate.",
+      "keychain": "Unable to store the certificate in the keychain of this device.",
+      "downloadFailed": "Unable to download the file: {{reason}}",
+      "httpsOnly": "Certificates can only be used with https:// servers.",
+      "noPresenter": "Unable to open the file picker. Try again.",
+      "busy": "A file picker is already open.",
+      "invalidUrl": "This is not a valid address.",
+      "failed": "The import did not work: {{reason}}"
+    },
+    "certificates": "Certificates",
+    "certificatesFor": "Certificates for {{endpoint}}",
+    "caSection": "Trusted Certificate Authorities",
+    "caInfo": "Certificates installed as a profile in the iOS Settings are always trusted. Certificates imported here are only trusted for {{endpoint}}.",
+    "caNone": "No imported certificate authorities",
+    "caImport": "Import CA Certificate…",
+    "caImportDescription": "Import the CA certificate (.pem, .crt, .cer or .der) from a file or a URL.",
+    "caRemove": "Stop trusting this certificate authority for {{endpoint}}?",
+    "clientSection": "Client Certificate",
+    "clientInfo": "Sent when {{endpoint}} asks for a client certificate.",
+    "clientNone": "No client certificate",
+    "clientImport": "Import Client Certificate (.p12, .pfx)…",
+    "clientImportDescription": "Import a .p12 or .pfx file that contains the certificate and its private key.",
+    "clientRemove": "Stop using this client certificate for {{endpoint}}?",
+    "remove": "Remove",
+    "fingerprint": "SHA-256 {{fingerprint}}",
+    "check": {
+      "title": "Server Check Failed",
+      "description": "The server could not be reached with the new certificate: {{reason}}\n\nKeep the certificate anyway?",
+      "keep": "Keep",
+      "undo": "Undo"
+    },
+    "clear": "Clear Certificates",
+    "cleared": "All imported certificates were removed.",
+    "validity": {
+      "until": "Valid until {{date}}",
+      "expired": "Expired on {{date}}",
+      "notYet": "Valid from {{date}}"
+    },
+    "clientValidity": {
+      "title": "Client Certificate Not Valid",
+      "expired": "{{subject}} expired on {{date}}. The server will probably reject it.\n\nImport it anyway?",
+      "notYet": "{{subject}} is only valid from {{date}}. The server will probably reject it until then.\n\nImport it anyway?",
+      "import": "Import",
+      "cancel": "Don't Import"
+    },
+    "advanced": {
+      "title": "Certificates",
+      "description": "Only needed when the server uses a private certificate authority or requires a client certificate. Imported certificates are only kept when the server is added.",
+      "enterAddress": "Enter the https:// address of the server first.",
+      "for": "For {{endpoint}}:",
+      "ca": "Trusted CA: {{subjects}}",
+      "client": "Client certificate: {{subject}}",
+      "none": "No certificates",
+      "importCa": "Import CA Certificate…",
+      "importClient": "Import Client Certificate…",
+      "remove": "Remove the certificates imported for {{endpoint}}?"
     }
   }
 }

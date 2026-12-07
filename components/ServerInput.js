@@ -15,12 +15,15 @@ import { Input, ThemeContext } from 'react-native-elements';
 import { useStores } from '../hooks/useStores';
 import { getIconName } from '../utils/Icons';
 import { parseUrl, validateServer } from '../utils/ServerValidator';
+import { getTlsMessageValues, isTlsSupported, Tls } from '../utils/Tls';
+import { resolveTlsProblem, showError } from '../utils/TlsPrompts';
 
 const sanitizeHost = (url = '') => url.trim();
 
 const ServerInput = React.forwardRef(function ServerInput({
 	onError = () => { /* noop */ },
 	onSuccess = () => { /* noop */ },
+	onHostChange = () => { /* noop */ },
 	...props
 }, ref) {
 	const [ host, setHost ] = useState('');
@@ -31,6 +34,11 @@ const ServerInput = React.forwardRef(function ServerInput({
 	const { serverStore } = useStores();
 	const { t } = useTranslation();
 	const { theme } = useContext(ThemeContext);
+
+	const getValidationMessage = validation => t(
+		[ `addServer.validation.${validation.message || 'invalid'}`, 'addServer.validation.invalid' ],
+		getTlsMessageValues(validation.tlsProblem, t('common.unknown'))
+	);
 
 	const onAddServer = async () => {
 		console.log('add server', host);
@@ -60,13 +68,35 @@ const ServerInput = React.forwardRef(function ServerInput({
 		}
 
 		// Validate the server is available
-		const validation = await validateServer({ url });
+		let validation = await validateServer({ url });
+
+		// Offer to import the certificates the server needs. They are only kept when the server check works.
+		let tlsSnapshot = null;
+		try {
+			while (!validation.isValid && validation.tlsProblem && isTlsSupported()) {
+				setValidationMessage(getValidationMessage(validation));
+				setIsValid(false);
+				if (!tlsSnapshot) {
+					tlsSnapshot = await Tls.snapshot(url.href);
+				}
+				const imported = await resolveTlsProblem(t, url, validation.message, validation.tlsProblem);
+				if (!imported) break;
+				validation = await validateServer({ url });
+			}
+		} catch (err) {
+			// A failed import (file picker, storage) ends the attempt with the last result
+			console.warn('[ServerInput] Certificate import failed', err);
+			showError(t, err);
+		}
+
 		console.log(`Server is ${validation.isValid ? '' : 'not '}valid`);
 		if (!validation.isValid) {
-			const message = validation.message || 'invalid';
+			if (tlsSnapshot) {
+				await Tls.restore(url.href, tlsSnapshot).catch(console.warn);
+			}
 			setIsValidating(false);
 			setIsValid(validation.isValid);
-			setValidationMessage(t([ `addServer.validation.${message}`, 'addServer.validation.invalid' ]));
+			setValidationMessage(getValidationMessage(validation));
 			onError();
 			return;
 		}
@@ -107,7 +137,11 @@ const ServerInput = React.forwardRef(function ServerInput({
 			editable={!isValidating}
 			value={host}
 			errorMessage={isValid ? null : validationMessage}
-			onChangeText={text => setHost(sanitizeHost(text))}
+			onChangeText={text => {
+				const value = sanitizeHost(text);
+				setHost(value);
+				onHostChange(value);
+			}}
 			onSubmitEditing={() => onAddServer()}
 			{...props}
 		/>
@@ -116,7 +150,8 @@ const ServerInput = React.forwardRef(function ServerInput({
 
 ServerInput.propTypes = {
 	onError: PropTypes.func,
-	onSuccess: PropTypes.func
+	onSuccess: PropTypes.func,
+	onHostChange: PropTypes.func
 };
 
 const styles = StyleSheet.create({

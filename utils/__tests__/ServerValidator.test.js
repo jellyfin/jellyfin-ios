@@ -7,10 +7,12 @@
 import { URL } from 'url';
 
 import { fetchServerInfo, getServerUrl, parseUrl, validateServer } from '../ServerValidator';
+import { Tls } from '../Tls';
 
 describe('ServerValidator', () => {
 	beforeEach(() => {
 		fetch.resetMocks();
+		jest.restoreAllMocks();
 		jest.clearAllMocks();
 	});
 
@@ -114,6 +116,44 @@ describe('ServerValidator', () => {
 
 			const result = await validateServer({ url: new URL('https://foobar/') });
 			expect(result.isValid).toBe(false);
+			expect(result.message).toBe('noConnection');
+		});
+
+		it('should return the TLS problem of a failed https connection', async () => {
+			fetch.mockReject(new Error('Network request failed'));
+			const problem = { type: 'untrusted', detail: 'Test Root CA', time: 1 };
+			const clearProblem = jest.spyOn(Tls, 'clearProblem');
+			jest.spyOn(Tls, 'getLastProblem').mockResolvedValue(problem);
+
+			const result = await validateServer({ url: new URL('https://foobar:8920/jellyfin') });
+			expect(clearProblem).toHaveBeenCalledWith('https://foobar:8920/jellyfin/');
+			expect(result.isValid).toBe(false);
+			expect(result.message).toBe('tlsUntrusted');
+			expect(result.tlsProblem).toBe(problem);
+		});
+
+		it('should not blame certificates for an HTTP error', async () => {
+			fetch.mockResponse(JSON.stringify({ error: 'test' }), { status: 403 });
+			jest.spyOn(Tls, 'getLastProblem').mockResolvedValue({ type: 'clientCertificateSent', detail: '', time: 1 });
+
+			const result = await validateServer({ url: new URL('https://foobar/') });
+			expect(result.message).toBe('noConnection');
+		});
+
+		it('should explain a 400 response with the client certificate problem', async () => {
+			fetch.mockResponse(JSON.stringify({ error: 'test' }), { status: 400 });
+			jest.spyOn(Tls, 'getLastProblem').mockResolvedValue({ type: 'clientCertificateRequired', detail: '', time: 1 });
+
+			const result = await validateServer({ url: new URL('https://foobar/') });
+			expect(result.message).toBe('tlsClientCertificateRequired');
+		});
+
+		it('should not check TLS problems of http servers', async () => {
+			fetch.mockReject(new Error('Network request failed'));
+			const getLastProblem = jest.spyOn(Tls, 'getLastProblem');
+
+			const result = await validateServer({ url: new URL('http://foobar/') });
+			expect(getLastProblem).not.toHaveBeenCalled();
 			expect(result.message).toBe('noConnection');
 		});
 	});
