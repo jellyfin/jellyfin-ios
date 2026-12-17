@@ -22,6 +22,7 @@ exports[`DownloadScreen should render correctly 1`] = `
       Array [
         DownloadModel {
           "apiKey": "api-key",
+          "bytesWritten": 0,
           "canPlay": false,
           "downloadUrl": "https://example.com/download",
           "filename": "file name.mkv",
@@ -31,12 +32,15 @@ exports[`DownloadScreen should render correctly 1`] = `
             "Name": "title",
             "ServerId": "server-id",
           },
+          "progress": 0,
           "serverUrl": "https://example.com/",
           "sessionId": "uuid-0",
+          "speedBytesPerSecond": 0,
           "status": "pending",
         },
         DownloadModel {
           "apiKey": "api-key",
+          "bytesWritten": 0,
           "canPlay": false,
           "downloadUrl": "https://test2.example.com/download",
           "filename": "other file name.mkv",
@@ -46,8 +50,10 @@ exports[`DownloadScreen should render correctly 1`] = `
             "Name": "other title",
             "ServerId": "server-id",
           },
+          "progress": 0,
           "serverUrl": "https://test2.example.com/",
           "sessionId": "uuid-1",
+          "speedBytesPerSecond": 0,
           "status": "pending",
         },
       ]
@@ -56,6 +62,7 @@ exports[`DownloadScreen should render correctly 1`] = `
       Map {
         "server-id_item-id" => DownloadModel {
           "apiKey": "api-key",
+          "bytesWritten": 0,
           "canPlay": false,
           "downloadUrl": "https://example.com/download",
           "filename": "file name.mkv",
@@ -65,12 +72,15 @@ exports[`DownloadScreen should render correctly 1`] = `
             "Name": "title",
             "ServerId": "server-id",
           },
+          "progress": 0,
           "serverUrl": "https://example.com/",
           "sessionId": "uuid-0",
+          "speedBytesPerSecond": 0,
           "status": "pending",
         },
         "server-id_item-id-2" => DownloadModel {
           "apiKey": "api-key",
+          "bytesWritten": 0,
           "canPlay": false,
           "downloadUrl": "https://test2.example.com/download",
           "filename": "other file name.mkv",
@@ -80,8 +90,10 @@ exports[`DownloadScreen should render correctly 1`] = `
             "Name": "other title",
             "ServerId": "server-id",
           },
+          "progress": 0,
           "serverUrl": "https://test2.example.com/",
           "sessionId": "uuid-1",
+          "speedBytesPerSecond": 0,
           "status": "pending",
         },
       }
