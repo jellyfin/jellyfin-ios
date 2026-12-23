@@ -51,7 +51,7 @@
                 "description": "Varðveittu ambætaraupplýsingarnir eru ikki longur gildigir vegna eitthvørt. Royn at strika ambætaran úr stillingum apparainnar og legg hann inn aftur."
             },
             "502": {
-                "description": "Tað eydnaðist ikki at sambinda við Jellyfin-ambætaran. Vanliga er hetta orsakað av proxy-uppsetanarvillu ella tað at Jellyfin-ambætarin er avlinju."
+                "description": "Tað eydnaðist ikki at sambinda við Jellyfin-ambætaran. Vanliga er hetta orsakað av proxy-uppsetingarvillu ella tað at Jellyfin-ambætarin er avlinju."
             },
             "504": {
                 "description": "Tað eydnaðist ikki at sambinda við Jellyfin-ambætaran. Vanliga er hetta orsakað av at proxy-ambætarin ikki fekk svar frá Jellyfin-ambætaranum."
