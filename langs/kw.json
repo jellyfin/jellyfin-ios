@@ -1,1 +1,112 @@
-{}
+{
+    "common": {
+        "alpha": "ALPHA",
+        "beta": "BETA",
+        "cancel": "Hedhi",
+        "delete": "Dilea",
+        "edit": "Golegi",
+        "ok": "OK",
+        "openInFiles": "Ygeri yn Fylennow",
+        "play": "Gwari",
+        "share": "Kevranna",
+        "unknown": "Ankoth"
+    },
+    "headings": {
+        "addServer": "Keworra Serveryer",
+        "appearance": "Gwel",
+        "downloads": "Iskargansow",
+        "home": "Tre",
+        "links": "Kevrennow",
+        "playback": "Gwari",
+        "servers": "Serveryoryon",
+        "settings": "Settyansow"
+    },
+    "addServer": {
+        "address": "Trigva Serveryer",
+        "validation": {
+            "empty": "$t(addServer.address) ny yll bos gwag",
+            "invalid": "$t(addServer.address) yw anwir",
+            "invalidProduct": "Nyns yw serveryer Jellyfin",
+            "noConnection": "Ny yllis kestava dhe'n serveryer"
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "Nyns eus iskargansow",
+            "description": "Anstoff a iskargydh a wra omdhiskwedhes omma."
+        }
+    },
+    "home": {
+        "errors": {
+            "502": {
+                "description": "Ny yllir drehedhes serveryer Jellyfin. Dell yw usys, hemma yw drefen kammwiryans keswlas po Jellyfin yw mes a lin."
+            },
+            "504": {
+                "description": "Ny yllir drehedhes serveryer Jellyfin. Dell yw usys, hemma yw drefen an keswlas dhe dermyn kestava dhe Jellyfin."
+            },
+            "http": {
+                "heading": "Yth esa kamm!",
+                "description": "Serveryer Jellyfin a dhehwelas kamm."
+            },
+            "invalidServer": {
+                "heading": "Serveryer yw anwir",
+                "description": "Hwarvedhys yw neppyth ha'n kedhlow serveryer gwithys yw anwir. Assay dilea an serveryer dhyworth Settyansow ha'y geworra arta."
+            },
+            "offline": {
+                "heading": "Serveryer mes a lin?",
+                "description": "Kamm ow kestava serveryer Jellyfin."
+            }
+        },
+        "errorCode": "Kod kamm: {{errorCode}}",
+        "errorUrl": "URL: {{url}}",
+        "retry": "Assay arta?"
+    },
+    "serverHelp": {
+        "heading": "Pyth yw Jellyfin?",
+        "description": "Jellyfin yw an fors media gwrys gans bodhogyon. Ev a wra gasa dhis ostya dha vedya dha honan ha'y drehedhes dhyworth pub le.\n\n\nRag usya an kliant ma, res yw dhis ostya dha serveryer Jellyfin dha honan.",
+        "learnMore": "Dysk moy a-dro dhe ostya dha serveryer dha honan"
+    },
+    "settings": {
+        "downloadTranscoding": "Iskargansow Treuswrys",
+        "version": "Versyon: {{version}}",
+        "keepAwake": "Gwitha an Skrin Difun",
+        "nativeVideoPlayer": "Usya Gwarier Video Kenedhlek",
+        "fmp4Support": "Gwellhe fMP4 yn HLS",
+        "lightTheme": "Usya Tem Goleus",
+        "systemTheme": "Usya Tem an System",
+        "rotationLock": "Alhwedh Tro",
+        "tabLabels": "Diskwedhes Labelow Tab"
+    },
+    "links": {
+        "website": "Gwiasva Jellyfin",
+        "documentation": "Kovadhow",
+        "source": "Kod Fenten",
+        "translate": "Treyla",
+        "help": "Kavos Gweres"
+    },
+    "alerts": {
+        "deleteDownloads": {
+            "title": "Dilea Iskargansow",
+            "description": "An taklow ma a vydh dileys yn fast dhyworth an devis ma.",
+            "confirm": "Dilea {{downloadCount}} Iskargansow"
+        },
+        "deleteServer": {
+            "title": "Dilea Serveryer",
+            "description": "Yw dhis sur hwi a vynn dilea an serveryer {{serverName}}?",
+            "confirm": "Dilea"
+        },
+        "downloadFailed": {
+            "title": "Iskargansow a Fyllis",
+            "description": "\"{{title}}\" a fyllis dhe iskarga."
+        },
+        "missingDownload": {
+            "title": "Iskargans Kowal",
+            "description": "Y hevel bos an iskargans ma dileys yn-mes a'n app Jellyfin."
+        },
+        "resetApplication": {
+            "title": "Daskomposya Aplikasyon",
+            "description": "Yw dhis sur hwi a vynn daskomposya pub settyans?",
+            "confirm": "Daskomposya"
+        }
+    }
+}
