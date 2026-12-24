@@ -1,112 +1,112 @@
 {
     "common": {
-        "alpha": "ALPHA",
-        "beta": "BETA",
-        "cancel": "Hedhi",
-        "delete": "Dilea",
-        "edit": "Golegi",
-        "ok": "OK",
-        "openInFiles": "Ygeri yn Fylennow",
-        "play": "Gwari",
-        "share": "Kevranna",
-        "unknown": "Ankoth"
+        "alpha": "",
+        "beta": "",
+        "cancel": "",
+        "delete": "",
+        "edit": "",
+        "ok": "",
+        "openInFiles": "",
+        "play": "",
+        "share": "",
+        "unknown": ""
     },
     "headings": {
-        "addServer": "Keworra Serveryer",
-        "appearance": "Gwel",
-        "downloads": "Iskargansow",
-        "home": "Tre",
-        "links": "Kevrennow",
-        "playback": "Gwari",
-        "servers": "Serveryoryon",
-        "settings": "Settyansow"
+        "addServer": "",
+        "appearance": "",
+        "downloads": "",
+        "home": "",
+        "links": "",
+        "playback": "",
+        "servers": "",
+        "settings": ""
     },
     "addServer": {
-        "address": "Trigva Serveryer",
+        "address": "",
         "validation": {
-            "empty": "$t(addServer.address) ny yll bos gwag",
-            "invalid": "$t(addServer.address) yw anwir",
-            "invalidProduct": "Nyns yw serveryer Jellyfin",
-            "noConnection": "Ny yllis kestava dhe'n serveryer"
+            "empty": "",
+            "invalid": "",
+            "invalidProduct": "",
+            "noConnection": ""
         }
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Nyns eus iskargansow",
-            "description": "Anstoff a iskargydh a wra omdhiskwedhes omma."
+            "heading": "",
+            "description": ""
         }
     },
     "home": {
         "errors": {
             "502": {
-                "description": "Ny yllir drehedhes serveryer Jellyfin. Dell yw usys, hemma yw drefen kammwiryans keswlas po Jellyfin yw mes a lin."
+                "description": ""
             },
             "504": {
-                "description": "Ny yllir drehedhes serveryer Jellyfin. Dell yw usys, hemma yw drefen an keswlas dhe dermyn kestava dhe Jellyfin."
+                "description": ""
             },
             "http": {
-                "heading": "Yth esa kamm!",
-                "description": "Serveryer Jellyfin a dhehwelas kamm."
+                "heading": "",
+                "description": ""
             },
             "invalidServer": {
-                "heading": "Serveryer yw anwir",
-                "description": "Hwarvedhys yw neppyth ha'n kedhlow serveryer gwithys yw anwir. Assay dilea an serveryer dhyworth Settyansow ha'y geworra arta."
+                "heading": "",
+                "description": ""
             },
             "offline": {
-                "heading": "Serveryer mes a lin?",
-                "description": "Kamm ow kestava serveryer Jellyfin."
+                "heading": "",
+                "description": ""
             }
         },
-        "errorCode": "Kod kamm: {{errorCode}}",
-        "errorUrl": "URL: {{url}}",
-        "retry": "Assay arta?"
+        "errorCode": "",
+        "errorUrl": "",
+        "retry": ""
     },
     "serverHelp": {
-        "heading": "Pyth yw Jellyfin?",
-        "description": "Jellyfin yw an fors media gwrys gans bodhogyon. Ev a wra gasa dhis ostya dha vedya dha honan ha'y drehedhes dhyworth pub le.\n\n\nRag usya an kliant ma, res yw dhis ostya dha serveryer Jellyfin dha honan.",
-        "learnMore": "Dysk moy a-dro dhe ostya dha serveryer dha honan"
+        "heading": "",
+        "description": "",
+        "learnMore": ""
     },
     "settings": {
-        "downloadTranscoding": "Iskargansow Treuswrys",
-        "version": "Versyon: {{version}}",
-        "keepAwake": "Gwitha an Skrin Difun",
-        "nativeVideoPlayer": "Usya Gwarier Video Kenedhlek",
-        "fmp4Support": "Gwellhe fMP4 yn HLS",
-        "lightTheme": "Usya Tem Goleus",
-        "systemTheme": "Usya Tem an System",
-        "rotationLock": "Alhwedh Tro",
-        "tabLabels": "Diskwedhes Labelow Tab"
+        "downloadTranscoding": "",
+        "version": "",
+        "keepAwake": "",
+        "nativeVideoPlayer": "",
+        "fmp4Support": "",
+        "lightTheme": "",
+        "systemTheme": "",
+        "rotationLock": "",
+        "tabLabels": ""
     },
     "links": {
-        "website": "Gwiasva Jellyfin",
-        "documentation": "Kovadhow",
-        "source": "Kod Fenten",
-        "translate": "Treyla",
-        "help": "Kavos Gweres"
+        "website": "",
+        "documentation": "",
+        "source": "",
+        "translate": "",
+        "help": ""
     },
     "alerts": {
         "deleteDownloads": {
-            "title": "Dilea Iskargansow",
-            "description": "An taklow ma a vydh dileys yn fast dhyworth an devis ma.",
-            "confirm": "Dilea {{downloadCount}} Iskargansow"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "deleteServer": {
-            "title": "Dilea Serveryer",
-            "description": "Yw dhis sur hwi a vynn dilea an serveryer {{serverName}}?",
-            "confirm": "Dilea"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Iskargansow a Fyllis",
-            "description": "\"{{title}}\" a fyllis dhe iskarga."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Iskargans Kowal",
-            "description": "Y hevel bos an iskargans ma dileys yn-mes a'n app Jellyfin."
+            "title": "",
+            "description": ""
         },
         "resetApplication": {
-            "title": "Daskomposya Aplikasyon",
-            "description": "Yw dhis sur hwi a vynn daskomposya pub settyans?",
-            "confirm": "Daskomposya"
+            "title": "",
+            "description": "",
+            "confirm": ""
         }
     }
 }
