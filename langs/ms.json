@@ -61,7 +61,10 @@
         "nativeVideoPlayer": "Gunakan Pemain Video Asli",
         "lightTheme": "Gunakan Tema Cerah",
         "systemTheme": "Gunakan Tema Sistem",
-        "rotationLock": "Kunci Putaran"
+        "rotationLock": "Kunci Putaran",
+        "downloadTranscoding": "Download Transkod",
+        "fmp4Support": "Utamakan fMP4 dalam HLS",
+        "tabLabels": "Tunjukkan Label Tab"
     },
     "alerts": {
         "resetApplication": {
@@ -72,6 +75,20 @@
         "downloadFailed": {
             "description": "\"{{title}}\" gagal untuk dimuat turun.",
             "title": "Muat turun Gagal"
+        },
+        "deleteDownloads": {
+            "title": "Padam Download",
+            "description": "Item ini akan dipadam secara kekal daripada peranti ini.",
+            "confirm": "Padam {{downloadCount}} Download"
+        },
+        "deleteServer": {
+            "title": "Padam Pelayan",
+            "description": "Adakah anda pasti mahu memadam pelayan {{serverName}}?",
+            "confirm": "Padam"
+        },
+        "missingDownload": {
+            "title": "Download Hilang",
+            "description": "Download ini kelihatan telah dialih keluar di luar aplikasi Jellyfin."
         }
     },
     "downloads": {
@@ -82,9 +99,14 @@
     },
     "serverHelp": {
         "heading": "Apa itu Jellyfin?",
-        "description": "Jellyfin ialah penyelesaian media yang dibangunkan oleh sukarelawan. Ia membolehkan anda menghoskan media anda sendiri dan mengaksesnya dari mana-mana sahaja.\n\n\nUntuk menggunakan klien ini, anda perlu menghoskan pelayan Jellyfin anda sendiri."
+        "description": "Jellyfin ialah penyelesaian media yang dibangunkan oleh sukarelawan. Ia membolehkan anda menghoskan media anda sendiri dan mengaksesnya dari mana-mana sahaja.\n\n\nUntuk menggunakan klien ini, anda perlu menghoskan pelayan Jellyfin anda sendiri.",
+        "learnMore": "Ketahui lebih lanjut tentang cara mengehos pelayan anda sendiri"
     },
     "links": {
-        "website": "Laman Web Jellyfin"
+        "website": "Laman Web Jellyfin",
+        "documentation": "Dokumentasi",
+        "source": "Kod Sumber",
+        "translate": "Terjemah",
+        "help": "Mendapatkan Bantuan"
     }
 }
