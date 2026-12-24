@@ -1,112 +1,112 @@
 {
     "common": {
-        "alpha": "ALPHA",
-        "beta": "BETA",
-        "cancel": "Kansela",
-        "delete": "Na'funas",
-        "edit": "Tulaika",
-        "ok": "OK",
-        "openInFiles": "Habre gi Files",
-        "play": "Tugtog",
-        "share": "Bisita",
-        "unknown": "Ti konosido"
+        "alpha": "",
+        "beta": "",
+        "cancel": "",
+        "delete": "",
+        "edit": "",
+        "ok": "",
+        "openInFiles": "",
+        "play": "",
+        "share": "",
+        "unknown": ""
     },
     "headings": {
-        "addServer": "Na'fanachu Server",
-        "appearance": "Inatan",
-        "downloads": "Na'download",
-        "home": "Guma'",
-        "links": "Ligås",
-        "playback": "Pås",
-        "servers": "Sernes",
-        "settings": "Setbisio"
+        "addServer": "",
+        "appearance": "",
+        "downloads": "",
+        "home": "",
+        "links": "",
+        "playback": "",
+        "servers": "",
+        "settings": ""
     },
     "addServer": {
-        "address": "Adres Sernes",
+        "address": "",
         "validation": {
-            "empty": "$t(addServer.address) ti siña bula",
-            "invalid": "$t(addServer.address) ti magåhet",
-            "invalidProduct": "Ti un server Jellyfin",
-            "noConnection": "Ti siha muna' konekta gi server"
+            "empty": "",
+            "invalid": "",
+            "invalidProduct": "",
+            "noConnection": ""
         }
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Tåya' na dinågga",
-            "description": "I contenido ni un dinågga para u apare guine."
+            "heading": "",
+            "description": ""
         }
     },
     "home": {
         "errors": {
             "502": {
-                "description": "Ti siha muna' hånao gi server Jellyfin. Mås yan i kåsu este pot un linachi gi konfigurasion i proxy pat i Jellyfin esta ti aktibo."
+                "description": ""
             },
             "504": {
-                "description": "Ti siha muna' hånao gi server Jellyfin. Mås yan i kåsu este pot i proxy esta ti ma'gågao mientras ha konekta gi Jellyfin."
+                "description": ""
             },
             "http": {
-                "heading": "Dångkulo' na linachi!",
-                "description": "I server Jellyfin ha na'li'e' un linachi."
+                "heading": "",
+                "description": ""
             },
             "invalidServer": {
-                "heading": "Ti magåhet i server",
-                "description": "Guaha mali'i' na sinisedi yan ti balido i inanok na infotmasion i server. Tugi na un na'fanhuyong i server gi Settings ya un na'halom ta'lo."
+                "heading": "",
+                "description": ""
             },
             "offline": {
-                "heading": "Ti konektado i server?",
-                "description": "Guaha mali'i' gi koneksion yan i server Jellyfin."
+                "heading": "",
+                "description": ""
             }
         },
-        "errorCode": "Kodigon mali'i': {{errorCode}}",
-        "errorUrl": "URL: {{url}}",
-        "retry": "Tugi ta'lo?"
+        "errorCode": "",
+        "errorUrl": "",
+        "retry": ""
     },
     "serverHelp": {
-        "heading": "Hafa i Jellyfin?",
-        "description": "I Jellyfin i solusion media ni fina'tinas ni manboluntario. Ha atula'i hao na un hånao i mediamu ya un hasso ginen mångge.\n\n\nPara un tulaika este na kliyente, debi di un hånao i server-mu Jellyfin.",
-        "learnMore": "Tungo' mas put håfa na un hånao i server-mu"
+        "heading": "",
+        "description": "",
+        "learnMore": ""
     },
     "settings": {
-        "downloadTranscoding": "Na'fanhuyong ni Transkodifikasion",
-        "version": "Betsion: {{version}}",
-        "keepAwake": "Na'la'la' i Ekran",
-        "nativeVideoPlayer": "Tulaika i Natibu na Bideo Plea",
-        "fmp4Support": "Preferi fMP4 gi HLS",
-        "lightTheme": "Tulaika i Manengheng na Tema",
-        "systemTheme": "Tulaika i Tema Sistemå",
-        "rotationLock": "Seda i Rotasion",
-        "tabLabels": "Na'fanila' i Etiketa Tab"
+        "downloadTranscoding": "",
+        "version": "",
+        "keepAwake": "",
+        "nativeVideoPlayer": "",
+        "fmp4Support": "",
+        "lightTheme": "",
+        "systemTheme": "",
+        "rotationLock": "",
+        "tabLabels": ""
     },
     "links": {
-        "website": "Sait Jellyfin",
-        "documentation": "Dokumentasion",
-        "source": "Kodigu Fuente",
-        "translate": "Tradusi",
-        "help": "Ayuda"
+        "website": "",
+        "documentation": "",
+        "source": "",
+        "translate": "",
+        "help": ""
     },
     "alerts": {
         "deleteDownloads": {
-            "title": "Na'fanhånao Dinagi",
-            "description": "Estes na kosas para u fanhånao para todo ti apmam gi este na aparato.",
-            "confirm": "Na'fanhånao {{downloadCount}} Dinagi"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "deleteServer": {
-            "title": "Na'fanhånao Server",
-            "description": "Kao magåhet na malago' hao na un na'fanhånao i server {{serverName}}?",
-            "confirm": "Na'fanhånao"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Ti Sen Dagi",
-            "description": "Ti siha malaknos i \"{{title}}\"."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Malingu na Malaknos",
-            "description": "Este na malaknos parece na un na'fanhuyong gi sanhiyan i app Jellyfin."
+            "title": "",
+            "description": ""
         },
         "resetApplication": {
-            "title": "Na'fanmamaila' i Aplikasion",
-            "description": "Kao magahet na malago hao na un na'fanmamaila' todo i setnasion?",
-            "confirm": "Na'fanmamaila'"
+            "title": "",
+            "description": "",
+            "confirm": ""
         }
     }
 }
