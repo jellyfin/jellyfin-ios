@@ -1,112 +1,112 @@
 {
     "common": {
-        "alpha": "ALPHA",
-        "beta": "BETA",
-        "cancel": "Ləğv et",
-        "delete": "Sil",
-        "edit": "Redaktə et",
-        "ok": "OK",
-        "openInFiles": "Fayllarda aç",
-        "play": "Oynat",
-        "share": "Paylaş",
-        "unknown": "Naməlum"
+        "alpha": "",
+        "beta": "",
+        "cancel": "",
+        "delete": "",
+        "edit": "",
+        "ok": "",
+        "openInFiles": "",
+        "play": "",
+        "share": "",
+        "unknown": ""
     },
     "headings": {
-        "addServer": "Server əlavə et",
-        "appearance": "Görünüş",
-        "downloads": "Yükləmələr",
-        "home": "Ana səhifə",
-        "links": "Keçidlər",
-        "playback": "Oynatma",
-        "servers": "Serverlər",
-        "settings": "Parametrlər"
+        "addServer": "",
+        "appearance": "",
+        "downloads": "",
+        "home": "",
+        "links": "",
+        "playback": "",
+        "servers": "",
+        "settings": ""
     },
     "addServer": {
-        "address": "Server ünvanı",
+        "address": "",
         "validation": {
-            "empty": "$t(addServer.address) boş ola bilməz",
-            "invalid": "$t(addServer.address) yanlışdır",
-            "invalidProduct": "Jellyfin serveri deyil",
-            "noConnection": "Serverə qoşulmaq mümkün olmadı"
+            "empty": "",
+            "invalid": "",
+            "invalidProduct": "",
+            "noConnection": ""
         }
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Yükləmə yoxdur",
-            "description": "Yüklədiyiniz məzmun burada görünəcək."
+            "heading": "",
+            "description": ""
         }
     },
     "home": {
         "errors": {
             "502": {
-                "description": "Jellyfin serverinə çatmaq mümkün olmadı. Bu, adətən proksi konfiqurasiya xətası və ya Jellyfin-in oflayn olması səbəbindən baş verir."
+                "description": ""
             },
             "504": {
-                "description": "Jellyfin serverinə çatmaq mümkün olmadı. Bu, adətən proksinin Jellyfin-ə qoşularkən vaxtının bitməsi səbəbindən baş verir."
+                "description": ""
             },
             "http": {
-                "heading": "Nəsə səhv getdi!",
-                "description": "Jellyfin serveri xəta qaytardı."
+                "heading": "",
+                "description": ""
             },
             "invalidServer": {
-                "heading": "Server yanlışdır",
-                "description": "Nəsə baş verdi və saxlanılmış server məlumatı yanlışdır. Serveri Parametrlərdən silib yenidən əlavə etməyə çalışın."
+                "heading": "",
+                "description": ""
             },
             "offline": {
-                "heading": "Server oflayndır?",
-                "description": "Jellyfin serveri ilə əlaqə xətası."
+                "heading": "",
+                "description": ""
             }
         },
-        "errorCode": "Xəta kodu: {{errorCode}}",
-        "errorUrl": "URL: {{url}}",
-        "retry": "Yenidən cəhd edilsin?"
+        "errorCode": "",
+        "errorUrl": "",
+        "retry": ""
     },
     "serverHelp": {
-        "heading": "Jellyfin nədir?",
-        "description": "Jellyfin könüllülər tərəfindən hazırlanmış media həllidir. O, öz medianızı yerləşdirməyə və istənilən yerdən ona çıxış əldə etməyə imkan verir.\n\n\nBu müştəridən istifadə etmək üçün öz Jellyfin serverinizi yerləşdirməlisiniz.",
-        "learnMore": "Öz serverinizi necə yerləşdirmək barədə daha çox öyrənin"
+        "heading": "",
+        "description": "",
+        "learnMore": ""
     },
     "settings": {
-        "downloadTranscoding": "Transkodlaşdırılmış yükləmələr",
-        "version": "Versiya: {{version}}",
-        "keepAwake": "Ekranı oyaq saxla",
-        "nativeVideoPlayer": "Yerli video pleyerdən istifadə et",
-        "fmp4Support": "HLS-də fMP4-ə üstünlük ver",
-        "lightTheme": "Açıq temadan istifadə et",
-        "systemTheme": "Sistem temasından istifadə et",
-        "rotationLock": "Fırlanma kilidi",
-        "tabLabels": "Tab etiketlərini göstər"
+        "downloadTranscoding": "",
+        "version": "",
+        "keepAwake": "",
+        "nativeVideoPlayer": "",
+        "fmp4Support": "",
+        "lightTheme": "",
+        "systemTheme": "",
+        "rotationLock": "",
+        "tabLabels": ""
     },
     "links": {
-        "website": "Jellyfin vebsaytı",
-        "documentation": "Sənədləşmə",
-        "source": "Mənbə kodu",
-        "translate": "Tərcümə et",
-        "help": "Kömək almaq"
+        "website": "",
+        "documentation": "",
+        "source": "",
+        "translate": "",
+        "help": ""
     },
     "alerts": {
         "deleteDownloads": {
-            "title": "Yükləmələri sil",
-            "description": "Bu elementlər bu cihazdan birdəfəlik silinəcək.",
-            "confirm": "{{downloadCount}} yükləməni sil"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "deleteServer": {
-            "title": "Serveri sil",
-            "description": "{{serverName}} serverini silmək istədiyinizə əminsiniz?",
-            "confirm": "Sil"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Yükləmə uğursuz oldu",
-            "description": "\"{{title}}\" yüklənə bilmədi."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Yükləmə tapılmadı",
-            "description": "Bu yükləmə Jellyfin tətbiqindən kənarda silinmiş görünür."
+            "title": "",
+            "description": ""
         },
         "resetApplication": {
-            "title": "Tətbiqi sıfırla",
-            "description": "Bütün parametrləri sıfırlamaq istədiyinizə əminsiniz?",
-            "confirm": "Sıfırla"
+            "title": "",
+            "description": "",
+            "confirm": ""
         }
     }
 }
