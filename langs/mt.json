@@ -8,8 +8,8 @@
         "unknown": "Mhux magħruf",
         "openInFiles": "Iftaħ fil-fajls",
         "share": "Aqsam",
-        "alpha": "ALPHA",
-        "play": "Ilgħab"
+        "alpha": "",
+        "play": ""
     },
     "headings": {
         "addServer": "Żid Server",
@@ -39,74 +39,74 @@
     "home": {
         "errors": {
             "502": {
-                "description": "Ma nistax nilħaq is-server Jellyfin. Dan normalment ikun minħabba żball fil-konfigurazzjoni tal-proxy jew Jellyfin mhux online."
+                "description": ""
             },
             "504": {
-                "description": "Ma nistax nilħaq is-server Jellyfin. Dan normalment ikun minħabba li l-proxy skada waqt li kien qed jgħaqqad ma' Jellyfin."
+                "description": ""
             },
             "http": {
-                "heading": "Xi ħaġa marret ħażin!",
-                "description": "Is-server Jellyfin irritorna żball."
+                "heading": "",
+                "description": ""
             },
             "invalidServer": {
-                "heading": "Is-server mhux validu",
-                "description": "Ġara xi ħaġa u l-informazzjoni tas-server salvata mhix valida. Ipprova neħħi s-server mis-Settings u żidha mill-ġdid."
+                "heading": "",
+                "description": ""
             },
             "offline": {
-                "heading": "Is-server offline?",
-                "description": "Żball meta kkontattajt is-server Jellyfin."
+                "heading": "",
+                "description": ""
             }
         },
-        "errorCode": "Kodiċi tal-iżball: {{errorCode}}",
-        "errorUrl": "URL: {{url}}",
-        "retry": "Ipprova mill-ġdid?"
+        "errorCode": "",
+        "errorUrl": "",
+        "retry": ""
     },
     "serverHelp": {
-        "heading": "X'inhu Jellyfin?",
-        "description": "Jellyfin hija s-soluzzjoni tal-midja mibnija mill-voluntiera. Tippermettilek tħaddem il-midja tiegħek stess u taċċessaha minn kullimkien.\n\n\nBiex tuża dan il-klijent, trid tħaddem is-server Jellyfin tiegħek stess.",
-        "learnMore": "Tgħallem aktar dwar kif tħaddem is-server tiegħek stess"
+        "heading": "",
+        "description": "",
+        "learnMore": ""
     },
     "settings": {
-        "downloadTranscoding": "Downloads Transkodifikati",
-        "version": "Verżjoni: {{version}}",
-        "keepAwake": "Żomm l-Iskrin Mixgħul",
-        "nativeVideoPlayer": "Uża l-Plejer tal-Vidjo Nattiv",
-        "fmp4Support": "Ippreferi fMP4 f'HLS",
-        "lightTheme": "Uża Tema Ċara",
-        "systemTheme": "Uża Tema tas-Sistema",
-        "rotationLock": "Qfil tar-Rotazzjoni",
-        "tabLabels": "Uri l-Etiketti tat-Tabs"
+        "downloadTranscoding": "",
+        "version": "",
+        "keepAwake": "",
+        "nativeVideoPlayer": "",
+        "fmp4Support": "",
+        "lightTheme": "",
+        "systemTheme": "",
+        "rotationLock": "",
+        "tabLabels": ""
     },
     "links": {
-        "website": "Sit Web Jellyfin",
-        "documentation": "Dokumentazzjoni",
-        "source": "Kodiċi tas-Sors",
-        "translate": "Ittraduċi",
-        "help": "Kif Tikseb Għajnuna"
+        "website": "",
+        "documentation": "",
+        "source": "",
+        "translate": "",
+        "help": ""
     },
     "alerts": {
         "deleteDownloads": {
-            "title": "Ħassar id-Downloads",
-            "description": "Dawn l-oġġetti se jiġu mħassra b'mod permanenti minn dan l-apparat.",
-            "confirm": "Ħassar {{downloadCount}} Downloads"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "deleteServer": {
-            "title": "Ħassar is-Server",
-            "description": "Ċert li trid tħassar is-server {{serverName}}?",
-            "confirm": "Ħassar"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Id-Download Falliet",
-            "description": "\"{{title}}\" falliet milli tniżżel."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Download Nieqes",
-            "description": "Dan id-download jidher li tneħħa barra mill-app Jellyfin."
+            "title": "",
+            "description": ""
         },
         "resetApplication": {
-            "title": "Irrisettja l-Applikazzjoni",
-            "description": "Ċert li trid tirrisettja s-settings kollha?",
-            "confirm": "Irrisettja"
+            "title": "",
+            "description": "",
+            "confirm": ""
         }
     }
 }
