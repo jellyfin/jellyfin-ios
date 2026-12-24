@@ -1,6 +1,112 @@
 {
     "common": {
         "alpha": "ALPHA",
-        "beta": "BETA"
+        "beta": "BETA",
+        "cancel": "ರದ್ದುಮಾಡಿ",
+        "delete": "ಅಳಿಸಿ",
+        "edit": "ಸಂಪಾದಿಸಿ",
+        "ok": "ಸರಿ",
+        "openInFiles": "ಫೈಲ್‌ಗಳಲ್ಲಿ ತೆರೆಯಿರಿ",
+        "play": "ಪ್ಲೇ ಮಾಡಿ",
+        "share": "ಹಂಚಿಕೊಳ್ಳಿ",
+        "unknown": "ಅಜ್ಞಾತ"
+    },
+    "headings": {
+        "addServer": "ಸರ್ವರ್ ಸೇರಿಸಿ",
+        "appearance": "ಗೋಚರತೆ",
+        "downloads": "ಡೌನ್‌ಲೋಡ್‌ಗಳು",
+        "home": "ಮುಖಪುಟ",
+        "links": "ಲಿಂಕ್‌ಗಳು",
+        "playback": "ಪ್ಲೇಬ್ಯಾಕ್",
+        "servers": "ಸರ್ವರ್‌ಗಳು",
+        "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+    },
+    "addServer": {
+        "address": "ಸರ್ವರ್ ವಿಳಾಸ",
+        "validation": {
+            "empty": "$t(addServer.address) ಖಾಲಿಯಾಗಿರಬಾರದು",
+            "invalid": "$t(addServer.address) ಅಮಾನ್ಯವಾಗಿದೆ",
+            "invalidProduct": "ಇದು Jellyfin ಸರ್ವರ್ ಅಲ್ಲ",
+            "noConnection": "ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ"
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "ಡೌನ್‌ಲೋಡ್‌ಗಳಿಲ್ಲ",
+            "description": "ನೀವು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ವಿಷಯ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ."
+        }
+    },
+    "home": {
+        "errors": {
+            "502": {
+                "description": "Jellyfin ಸರ್ವರ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಇದು ಸಾಮಾನ್ಯವಾಗಿ ಪ್ರಾಕ್ಸಿ ಸಂರಚನಾ ದೋಷದಿಂದ ಅಥವಾ Jellyfin ಆಫ್‌ಲೈನ್ ಆಗಿರುವುದರಿಂದ ಸಂಭವಿಸುತ್ತದೆ."
+            },
+            "504": {
+                "description": "Jellyfin ಸರ್ವರ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಇದು ಸಾಮಾನ್ಯವಾಗಿ Jellyfin ಗೆ ಸಂಪರ್ಕಿಸುವಾಗ ಪ್ರಾಕ್ಸಿ ಸಮಯ ಮೀರಿದ ಕಾರಣ ಸಂಭವಿಸುತ್ತದೆ."
+            },
+            "http": {
+                "heading": "ಏನೋ ತಪ್ಪಾಗಿದೆ!",
+                "description": "Jellyfin ಸರ್ವರ್ ದೋಷವನ್ನು ಹಿಂತಿರುಗಿಸಿದೆ."
+            },
+            "invalidServer": {
+                "heading": "ಸರ್ವರ್ ಅಮಾನ್ಯವಾಗಿದೆ",
+                "description": "ಏನೋ ಸಂಭವಿಸಿದೆ ಮತ್ತು ಉಳಿಸಲಾದ ಸರ್ವರ್ ಮಾಹಿತಿ ಅಮಾನ್ಯವಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ಸರ್ವರ್ ತೆಗೆದು ಮತ್ತೆ ಸೇರಿಸಲು ಪ್ರಯತ್ನಿಸಿ."
+            },
+            "offline": {
+                "heading": "ಸರ್ವರ್ ಆಫ್‌ಲೈನ್ ಆಗಿದೆಯೇ?",
+                "description": "Jellyfin ಸರ್ವರ್ ಸಂಪರ್ಕಿಸುವಲ್ಲಿ ದೋಷ."
+            }
+        },
+        "errorCode": "ದೋಷ ಕೋಡ್: {{errorCode}}",
+        "errorUrl": "URL: {{url}}",
+        "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವಿರಾ?"
+    },
+    "serverHelp": {
+        "heading": "Jellyfin ಎಂದರೇನು?",
+        "description": "Jellyfin ಸ್ವಯಂಸೇವಕರಿಂದ ನಿರ್ಮಿಸಲಾದ ಮೀಡಿಯಾ ಪರಿಹಾರವಾಗಿದೆ. ಇದು ನಿಮ್ಮ ಸ್ವಂತ ಮೀಡಿಯಾವನ್ನು ಹೋಸ್ಟ್ ಮಾಡಲು ಮತ್ತು ಎಲ್ಲಿಂದಲಾದರೂ ಪ್ರವೇಶಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.\n\n\nಈ ಕ್ಲೈಂಟ್ ಬಳಸಲು, ನೀವು ನಿಮ್ಮ ಸ್ವಂತ Jellyfin ಸರ್ವರ್ ಅನ್ನು ಹೋಸ್ಟ್ ಮಾಡಬೇಕು.",
+        "learnMore": "ನಿಮ್ಮ ಸ್ವಂತ ಸರ್ವರ್ ಹೋಸ್ಟ್ ಮಾಡುವ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+    },
+    "settings": {
+        "downloadTranscoding": "ಟ್ರಾನ್ಸ್‌ಕೋಡ್ ಮಾಡಿದ ಡೌನ್‌ಲೋಡ್‌ಗಳು",
+        "version": "ಆವೃತ್ತಿ: {{version}}",
+        "keepAwake": "ಸ್ಕ್ರೀನ್ ಜಾಗೃತವಾಗಿಡಿ",
+        "nativeVideoPlayer": "ಸ್ಥಳೀಯ ವೀಡಿಯೊ ಪ್ಲೇಯರ್ ಬಳಸಿ",
+        "fmp4Support": "HLS ನಲ್ಲಿ fMP4 ಆದ್ಯತೆ ನೀಡಿ",
+        "lightTheme": "ಲೈಟ್ ಥೀಮ್ ಬಳಸಿ",
+        "systemTheme": "ಸಿಸ್ಟಂ ಥೀಮ್ ಬಳಸಿ",
+        "rotationLock": "ರೊಟೇಶನ್ ಲಾಕ್",
+        "tabLabels": "ಟ್ಯಾಬ್ ಲೇಬಲ್‌ಗಳನ್ನು ತೋರಿಸಿ"
+    },
+    "links": {
+        "website": "Jellyfin ವೆಬ್‌ಸೈಟ್",
+        "documentation": "ದಾಖಲೆಗಳು",
+        "source": "ಮೂಲ ಕೋಡ್",
+        "translate": "ಅನುವಾದಿಸಿ",
+        "help": "ಸಹಾಯ ಪಡೆಯುವುದು"
+    },
+    "alerts": {
+        "deleteDownloads": {
+            "title": "ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಅಳಿಸಿ",
+            "description": "ಈ ಐಟಂಗಳನ್ನು ಈ ಸಾಧನದಿಂದ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ.",
+            "confirm": "{{downloadCount}} ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಅಳಿಸಿ"
+        },
+        "deleteServer": {
+            "title": "ಸರ್ವರ್ ಅಳಿಸಿ",
+            "description": "{{serverName}} ಸರ್ವರ್ ಅನ್ನು ಅಳಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?",
+            "confirm": "ಅಳಿಸಿ"
+        },
+        "downloadFailed": {
+            "title": "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ",
+            "description": "\"{{title}}\" ಡೌನ್‌ಲೋಡ್ ಆಗಲು ವಿಫಲವಾಗಿದೆ."
+        },
+        "missingDownload": {
+            "title": "ಕಾಣೆಯಾದ ಡೌನ್‌ಲೋಡ್",
+            "description": "ಈ ಡೌನ್‌ಲೋಡ್ ಅನ್ನು Jellyfin ಆ್ಯಪ್‌ನ ಹೊರಗೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ ಎಂದು ತೋರುತ್ತದೆ."
+        },
+        "resetApplication": {
+            "title": "ಅಪ್ಲಿಕೇಶನ್ ಮರುಹೊಂದಿಸಿ",
+            "description": "ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?",
+            "confirm": "ಮರುಹೊಂದಿಸಿ"
+        }
     }
 }
