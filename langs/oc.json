@@ -1,5 +1,112 @@
 {
     "common": {
-        "alpha": "ALPHA"
+        "alpha": "ALPHA",
+        "beta": "BETA",
+        "cancel": "Anullar",
+        "delete": "Suprimir",
+        "edit": "Modificar",
+        "ok": "D'acòrdi",
+        "openInFiles": "Dobrir dins los fichièrs",
+        "play": "Legir",
+        "share": "Partejar",
+        "unknown": "Desconegut"
+    },
+    "headings": {
+        "addServer": "Apondre un servidor",
+        "appearance": "Aparéncia",
+        "downloads": "Telecargaments",
+        "home": "Acuèlh",
+        "links": "Ligams",
+        "playback": "Lectura",
+        "servers": "Servidors",
+        "settings": "Paramètres"
+    },
+    "addServer": {
+        "address": "Adreça del servidor",
+        "validation": {
+            "empty": "$t(addServer.address) pòt pas èsser void",
+            "invalid": "$t(addServer.address) es invalid",
+            "invalidProduct": "Pas un servidor Jellyfin",
+            "noConnection": "Impossible de se connectar al servidor"
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "Cap de telecargament",
+            "description": "Lo contengut que telecargatz apareisserà aicí."
+        }
+    },
+    "home": {
+        "errors": {
+            "502": {
+                "description": "Impossible de jónher lo servidor Jellyfin. Aquò es generalament degut a una error de configuracion del proxy o a Jellyfin qu'es fòra linha."
+            },
+            "504": {
+                "description": "Impossible de jónher lo servidor Jellyfin. Aquò es generalament degut a un temps d'espera del proxy pendent la connexion a Jellyfin."
+            },
+            "http": {
+                "heading": "Quicòm a fach faussa error !",
+                "description": "Lo servidor Jellyfin a tornat una error."
+            },
+            "invalidServer": {
+                "heading": "Lo servidor es invalid",
+                "description": "Quicòm a passat e las informacions del servidor enregistradas son invalidas. Ensajatz de suprimir lo servidor dins los Paramètres e d'o apondre tornarmai."
+            },
+            "offline": {
+                "heading": "Servidor fòra linha ?",
+                "description": "Error en contactar lo servidor Jellyfin."
+            }
+        },
+        "errorCode": "Còdi d'error : {{errorCode}}",
+        "errorUrl": "URL : {{url}}",
+        "retry": "Tornar ensajar ?"
+    },
+    "serverHelp": {
+        "heading": "Qu'es Jellyfin ?",
+        "description": "Jellyfin es la solucion multimèdia bastida per de volontaris. Vos permet d'ostalar vòstre pròpri contengut multimèdia e d'i accedir de pertot.\n\n\nPer utilizar aqueste client, vos cal ostalar vòstre pròpri servidor Jellyfin.",
+        "learnMore": "Aprene mai sus cossí ostalar vòstre pròpri servidor"
+    },
+    "settings": {
+        "downloadTranscoding": "Telecargaments transcodats",
+        "version": "Version : {{version}}",
+        "keepAwake": "Gardar l'ecran alucat",
+        "nativeVideoPlayer": "Utilizar lo lector vidèo natiu",
+        "fmp4Support": "Preferir fMP4 dins HLS",
+        "lightTheme": "Utilizar lo tèma clar",
+        "systemTheme": "Utilizar lo tèma del sistèma",
+        "rotationLock": "Blocatge de rotacion",
+        "tabLabels": "Mostrar las etiquetas d'onglet"
+    },
+    "links": {
+        "website": "Site web de Jellyfin",
+        "documentation": "Documentacion",
+        "source": "Còdi font",
+        "translate": "Traduire",
+        "help": "Obténer d'ajuda"
+    },
+    "alerts": {
+        "deleteDownloads": {
+            "title": "Suprimir los telecargaments",
+            "description": "Aquestes elements seràn suprimits definitivament d'aqueste aparelh.",
+            "confirm": "Suprimir {{downloadCount}} telecargaments"
+        },
+        "deleteServer": {
+            "title": "Suprimir lo servidor",
+            "description": "Sètz segur de voler suprimir lo servidor {{serverName}} ?",
+            "confirm": "Suprimir"
+        },
+        "downloadFailed": {
+            "title": "Telecargament fracassat",
+            "description": "« {{title}} » a pas pogut èsser telecargat."
+        },
+        "missingDownload": {
+            "title": "Telecargament mancant",
+            "description": "Aqueste telecargament sembla aver estat suprimit fòra de l'aplicacion Jellyfin."
+        },
+        "resetApplication": {
+            "title": "Reïnicializar l'aplicacion",
+            "description": "Sètz segur de voler reïnicializar totes los paramètres ?",
+            "confirm": "Reïnicializar"
+        }
     }
 }
