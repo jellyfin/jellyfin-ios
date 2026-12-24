@@ -6,10 +6,10 @@
         "beta": "BETA",
         "edit": "Redaktu",
         "delete": "Forigu",
-        "alpha": "ALFA",
-        "openInFiles": "Malfermi en Dosieroj",
-        "play": "Ludi",
-        "share": "Kunhavigi"
+        "alpha": "",
+        "openInFiles": "",
+        "play": "",
+        "share": ""
     },
     "headings": {
         "addServer": "Aldoni Servilon",
@@ -69,14 +69,14 @@
         "systemTheme": "Uzi Sisteman Temon",
         "rotationLock": "Turnoŝlosigo",
         "tabLabels": "Montri Tab Etikedojn",
-        "downloadTranscoding": "Transkoditaj Elŝutaĵoj"
+        "downloadTranscoding": ""
     },
     "links": {
         "website": "Jellyfin Retejo",
         "documentation": "Dokumentaro",
         "source": "Fonto de Kodo",
         "translate": "Traduki",
-        "help": "Ricevi Helpon"
+        "help": ""
     },
     "alerts": {
         "deleteServer": {
@@ -90,23 +90,23 @@
             "confirm": "Restarigu"
         },
         "deleteDownloads": {
-            "title": "Forigi Elŝutaĵojn",
-            "description": "Ĉi tiuj eroj estos porĉiame forigitaj de ĉi tiu aparato.",
-            "confirm": "Forigi {{downloadCount}} Elŝutaĵojn"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Elŝuto Malsukcesis",
-            "description": "\"{{title}}\" malsukcesis elŝutiĝi."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Mankanta Elŝutaĵo",
-            "description": "Ŝajnas, ke ĉi tiu elŝutaĵo estis forigita ekster la Jellyfin-aplikaĵo."
+            "title": "",
+            "description": ""
         }
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Neniu elŝutaĵo",
-            "description": "Enhavo, kiun vi elŝutos, aperos ĉi tie."
+            "heading": "",
+            "description": ""
         }
     }
 }
