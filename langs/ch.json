@@ -1,1 +1,112 @@
-{}
+{
+    "common": {
+        "alpha": "ALPHA",
+        "beta": "BETA",
+        "cancel": "Kansela",
+        "delete": "Na'funas",
+        "edit": "Tulaika",
+        "ok": "OK",
+        "openInFiles": "Habre gi Files",
+        "play": "Tugtog",
+        "share": "Bisita",
+        "unknown": "Ti konosido"
+    },
+    "headings": {
+        "addServer": "Na'fanachu Server",
+        "appearance": "Inatan",
+        "downloads": "Na'download",
+        "home": "Guma'",
+        "links": "Ligås",
+        "playback": "Pås",
+        "servers": "Sernes",
+        "settings": "Setbisio"
+    },
+    "addServer": {
+        "address": "Adres Sernes",
+        "validation": {
+            "empty": "$t(addServer.address) ti siña bula",
+            "invalid": "$t(addServer.address) ti magåhet",
+            "invalidProduct": "Ti un server Jellyfin",
+            "noConnection": "Ti siha muna' konekta gi server"
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "Tåya' na dinågga",
+            "description": "I contenido ni un dinågga para u apare guine."
+        }
+    },
+    "home": {
+        "errors": {
+            "502": {
+                "description": "Ti siha muna' hånao gi server Jellyfin. Mås yan i kåsu este pot un linachi gi konfigurasion i proxy pat i Jellyfin esta ti aktibo."
+            },
+            "504": {
+                "description": "Ti siha muna' hånao gi server Jellyfin. Mås yan i kåsu este pot i proxy esta ti ma'gågao mientras ha konekta gi Jellyfin."
+            },
+            "http": {
+                "heading": "Dångkulo' na linachi!",
+                "description": "I server Jellyfin ha na'li'e' un linachi."
+            },
+            "invalidServer": {
+                "heading": "Ti magåhet i server",
+                "description": "Guaha mali'i' na sinisedi yan ti balido i inanok na infotmasion i server. Tugi na un na'fanhuyong i server gi Settings ya un na'halom ta'lo."
+            },
+            "offline": {
+                "heading": "Ti konektado i server?",
+                "description": "Guaha mali'i' gi koneksion yan i server Jellyfin."
+            }
+        },
+        "errorCode": "Kodigon mali'i': {{errorCode}}",
+        "errorUrl": "URL: {{url}}",
+        "retry": "Tugi ta'lo?"
+    },
+    "serverHelp": {
+        "heading": "Hafa i Jellyfin?",
+        "description": "I Jellyfin i solusion media ni fina'tinas ni manboluntario. Ha atula'i hao na un hånao i mediamu ya un hasso ginen mångge.\n\n\nPara un tulaika este na kliyente, debi di un hånao i server-mu Jellyfin.",
+        "learnMore": "Tungo' mas put håfa na un hånao i server-mu"
+    },
+    "settings": {
+        "downloadTranscoding": "Na'fanhuyong ni Transkodifikasion",
+        "version": "Betsion: {{version}}",
+        "keepAwake": "Na'la'la' i Ekran",
+        "nativeVideoPlayer": "Tulaika i Natibu na Bideo Plea",
+        "fmp4Support": "Preferi fMP4 gi HLS",
+        "lightTheme": "Tulaika i Manengheng na Tema",
+        "systemTheme": "Tulaika i Tema Sistemå",
+        "rotationLock": "Seda i Rotasion",
+        "tabLabels": "Na'fanila' i Etiketa Tab"
+    },
+    "links": {
+        "website": "Sait Jellyfin",
+        "documentation": "Dokumentasion",
+        "source": "Kodigu Fuente",
+        "translate": "Tradusi",
+        "help": "Ayuda"
+    },
+    "alerts": {
+        "deleteDownloads": {
+            "title": "Na'fanhånao Dinagi",
+            "description": "Estes na kosas para u fanhånao para todo ti apmam gi este na aparato.",
+            "confirm": "Na'fanhånao {{downloadCount}} Dinagi"
+        },
+        "deleteServer": {
+            "title": "Na'fanhånao Server",
+            "description": "Kao magåhet na malago' hao na un na'fanhånao i server {{serverName}}?",
+            "confirm": "Na'fanhånao"
+        },
+        "downloadFailed": {
+            "title": "Ti Sen Dagi",
+            "description": "Ti siha malaknos i \"{{title}}\"."
+        },
+        "missingDownload": {
+            "title": "Malingu na Malaknos",
+            "description": "Este na malaknos parece na un na'fanhuyong gi sanhiyan i app Jellyfin."
+        },
+        "resetApplication": {
+            "title": "Na'fanmamaila' i Aplikasion",
+            "description": "Kao magahet na malago hao na un na'fanmamaila' todo i setnasion?",
+            "confirm": "Na'fanmamaila'"
+        }
+    }
+}
