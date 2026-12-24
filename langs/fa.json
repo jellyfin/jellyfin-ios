@@ -64,7 +64,7 @@
         "lightTheme": "از تم روشن استفاده کنید",
         "fmp4Support": "fMP4 را در HLS ترجیح دهید",
         "nativeVideoPlayer": "استفاده از پخش کننده ویدیوی بومی",
-        "downloadTranscoding": "دانلودهای ترنسکد شده"
+        "downloadTranscoding": ""
     },
     "links": {
         "website": "سایت جلی‌فین",
@@ -90,12 +90,12 @@
             "confirm": "حذف {{downloadCount}} دانلود"
         },
         "downloadFailed": {
-            "title": "دانلود ناموفق",
-            "description": "دانلود «{{title}}» ناموفق بود."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "دانلود گمشده",
-            "description": "به نظر می‌رسد این دانلود خارج از برنامه Jellyfin حذف شده است."
+            "title": "",
+            "description": ""
         }
     },
     "serverHelp": {
