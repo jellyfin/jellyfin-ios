@@ -5,7 +5,11 @@
         "delete": "zh/cn",
         "edit": "zh/cn",
         "ok": "🆗",
-        "unknown": "未知"
+        "unknown": "未知",
+        "alpha": "ALPHA",
+        "openInFiles": "於檔案中開啟",
+        "play": "播放",
+        "share": "分享"
     },
     "headings": {
         "addServer": "正价服务器",
@@ -14,6 +18,95 @@
         "home": "首页",
         "links": "链接",
         "playback": "再生",
-        "servers": "服务器"
+        "servers": "服务器",
+        "settings": "設定"
+    },
+    "addServer": {
+        "address": "伺服器位址",
+        "validation": {
+            "empty": "$t(addServer.address) 不可為空",
+            "invalid": "$t(addServer.address) 無效",
+            "invalidProduct": "非 Jellyfin 伺服器",
+            "noConnection": "無法連接伺服器"
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "無下載",
+            "description": "所下載之內容將顯示於此。"
+        }
+    },
+    "home": {
+        "errors": {
+            "502": {
+                "description": "無法連線至 Jellyfin 伺服器。此通常因代理設定錯誤或 Jellyfin 離線所致。"
+            },
+            "504": {
+                "description": "無法連線至 Jellyfin 伺服器。此通常因代理連線至 Jellyfin 時逾時所致。"
+            },
+            "http": {
+                "heading": "發生錯誤！",
+                "description": "Jellyfin 伺服器回傳錯誤。"
+            },
+            "invalidServer": {
+                "heading": "伺服器無效",
+                "description": "發生問題，已儲存之伺服器資訊無效。請嘗試從設定中移除伺服器並重新新增。"
+            },
+            "offline": {
+                "heading": "伺服器離線？",
+                "description": "聯絡 Jellyfin 伺服器時發生錯誤。"
+            }
+        },
+        "errorCode": "錯誤代碼：{{errorCode}}",
+        "errorUrl": "網址：{{url}}",
+        "retry": "重試？"
+    },
+    "serverHelp": {
+        "heading": "何謂 Jellyfin？",
+        "description": "Jellyfin 乃志願者所建之媒體方案。可自架媒體並隨處存取。\n\n\n欲使用此用戶端，需自架 Jellyfin 伺服器。",
+        "learnMore": "進一步瞭解如何自架伺服器"
+    },
+    "settings": {
+        "downloadTranscoding": "轉碼下載",
+        "version": "版本：{{version}}",
+        "keepAwake": "保持螢幕常亮",
+        "nativeVideoPlayer": "使用原生視訊播放器",
+        "fmp4Support": "於 HLS 中偏好 fMP4",
+        "lightTheme": "使用淺色主題",
+        "systemTheme": "使用系統主題",
+        "rotationLock": "旋轉鎖定",
+        "tabLabels": "顯示分頁標籤"
+    },
+    "links": {
+        "website": "Jellyfin 網站",
+        "documentation": "文件",
+        "source": "原始碼",
+        "translate": "翻譯",
+        "help": "取得協助"
+    },
+    "alerts": {
+        "deleteDownloads": {
+            "title": "刪除下載",
+            "description": "此些項目將自本裝置永久刪除。",
+            "confirm": "刪除 {{downloadCount}} 項下載"
+        },
+        "deleteServer": {
+            "title": "刪除伺服器",
+            "description": "確定要刪除伺服器 {{serverName}} 嗎？",
+            "confirm": "刪除"
+        },
+        "downloadFailed": {
+            "title": "下載失敗",
+            "description": "「{{title}}」下載失敗。"
+        },
+        "missingDownload": {
+            "title": "下載遺失",
+            "description": "此下載似已於 Jellyfin 應用程式外移除。"
+        },
+        "resetApplication": {
+            "title": "重設應用程式",
+            "description": "確定要重設所有設定嗎？",
+            "confirm": "重設"
+        }
     }
 }
