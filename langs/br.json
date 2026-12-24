@@ -1,1 +1,112 @@
-{}
+{
+    "common": {
+        "alpha": "ALPHA",
+        "beta": "BETA",
+        "cancel": "Nullañ",
+        "delete": "Dilemel",
+        "edit": "Kemmañ",
+        "ok": "Mat eo",
+        "openInFiles": "Digeriñ e Reier",
+        "play": "Lenn",
+        "share": "Rannañ",
+        "unknown": "Dianav"
+    },
+    "headings": {
+        "addServer": "Ouzhpennañ ur servijer",
+        "appearance": "Neuz",
+        "downloads": "Pellgargadurioù",
+        "home": "Degemer",
+        "links": "Liammoù",
+        "playback": "Lenn",
+        "servers": "Servijerien",
+        "settings": "Arventennoù"
+    },
+    "addServer": {
+        "address": "Chomlec'h ar servijer",
+        "validation": {
+            "empty": "$t(addServer.address) ne c'hall ket bezañ goullo",
+            "invalid": "$t(addServer.address) n'eo ket reizh",
+            "invalidProduct": "N'eo ket ur servijer Jellyfin",
+            "noConnection": "N'eus ket bet gallet kevreañ ouzh ar servijer"
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "Pellgargadur ebet",
+            "description": "An danvez a bellgargit a zeuio amañ."
+        }
+    },
+    "home": {
+        "errors": {
+            "502": {
+                "description": "N'eus ket bet gallet tizhout ar servijer Jellyfin. Peurliesañ e teu kement-se eus ur fazi kefluniañ proksi pe eus Jellyfin ezlinenn."
+            },
+            "504": {
+                "description": "N'eus ket bet gallet tizhout ar servijer Jellyfin. Peurliesañ e teu kement-se eus ur proksi a zo aet e amzer da vezañ o kevreañ ouzh Jellyfin."
+            },
+            "http": {
+                "heading": "Un dra bennak a zo aet a-dreuz!",
+                "description": "Ur fazi a zo bet distroet gant ar servijer Jellyfin."
+            },
+            "invalidServer": {
+                "heading": "Ar servijer n'eo ket reizh",
+                "description": "Un dra bennak a zo c'hoarvezet hag an titouroù servijer enrollet n'int ket reizh. Klaskit lemel ar servijer eus an Arventennoù hag ouzhpennañ anezhañ en-dro."
+            },
+            "offline": {
+                "heading": "Servijer ezlinenn?",
+                "description": "Fazi o kevreañ ouzh ar servijer Jellyfin."
+            }
+        },
+        "errorCode": "Kod fazi: {{errorCode}}",
+        "errorUrl": "URL: {{url}}",
+        "retry": "Klask en-dro?"
+    },
+    "serverHelp": {
+        "heading": "Petra eo Jellyfin?",
+        "description": "Jellyfin eo an diskoulm media savet gant tud a youl vat. Aotren a ra ac'hanoc'h da herberc'hiñ ho media ha da dizhout anezhañ eus forzh pelec'h.\n\n\nEvit implijout ar c'hliant-mañ, e rankit herberc'hiñ ho servijer Jellyfin hoc'h-unan.",
+        "learnMore": "Gouzout hiroc'h diwar-benn penaos herberc'hiñ ho servijer hoc'h-unan"
+    },
+    "settings": {
+        "downloadTranscoding": "Pellgargadurioù treuzkodet",
+        "version": "Stumm: {{version}}",
+        "keepAwake": "Mirout ar skramm o labourat",
+        "nativeVideoPlayer": "Implijout al lenner video genidik",
+        "fmp4Support": "Gwelloc'h fMP4 e HLS",
+        "lightTheme": "Implijout an tem sklaer",
+        "systemTheme": "Implijout tem ar reizhiad",
+        "rotationLock": "Prennañ ar c'hildro",
+        "tabLabels": "Diskouez anvioù an ivinelloù"
+    },
+    "links": {
+        "website": "Lec'hienn Jellyfin",
+        "documentation": "Teuliadur",
+        "source": "Kod mammenn",
+        "translate": "Treiñ",
+        "help": "Kaout skoazell"
+    },
+    "alerts": {
+        "deleteDownloads": {
+            "title": "Dilemel ar pellgargadurioù",
+            "description": "An elfennoù-mañ a vo dilamet da vat diouzh an ardivink-mañ.",
+            "confirm": "Dilemel {{downloadCount}} pellgargadur"
+        },
+        "deleteServer": {
+            "title": "Dilemel ar servijer",
+            "description": "Ha sur oc'h e fell deoc'h dilemel ar servijer {{serverName}}?",
+            "confirm": "Dilemel"
+        },
+        "downloadFailed": {
+            "title": "Pellgargadur c'hwitet",
+            "description": "N'eus ket bet gallet pellgargañ \"{{title}}\"."
+        },
+        "missingDownload": {
+            "title": "Pellgargadur a vank",
+            "description": "Seems eo bet lamet ar pellgargadur-mañ e-maez arload Jellyfin."
+        },
+        "resetApplication": {
+            "title": "Adderaouekaat an arload",
+            "description": "Ha sur oc'h e fell deoc'h adderaouekaat an holl arventennoù?",
+            "confirm": "Adderaouekaat"
+        }
+    }
+}
