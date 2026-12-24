@@ -4,109 +4,109 @@
         "edit": "Hariri",
         "ok": "Sawa",
         "play": "Cheza",
-        "alpha": "ALPHA",
-        "beta": "BETA",
-        "cancel": "Ghairi",
-        "openInFiles": "Fungua katika Faili",
-        "share": "Shiriki",
-        "unknown": "Haijulikani"
+        "alpha": "",
+        "beta": "",
+        "cancel": "",
+        "openInFiles": "",
+        "share": "",
+        "unknown": ""
     },
     "headings": {
-        "addServer": "Ongeza Seva",
-        "appearance": "Muonekano",
-        "downloads": "Vipakuliwa",
-        "home": "Nyumbani",
-        "links": "Viungo",
-        "playback": "Uchezaji",
-        "servers": "Seva",
-        "settings": "Mipangilio"
+        "addServer": "",
+        "appearance": "",
+        "downloads": "",
+        "home": "",
+        "links": "",
+        "playback": "",
+        "servers": "",
+        "settings": ""
     },
     "addServer": {
-        "address": "Anwani ya Seva",
+        "address": "",
         "validation": {
-            "empty": "$t(addServer.address) haiwezi kuwa tupu",
-            "invalid": "$t(addServer.address) si sahihi",
-            "invalidProduct": "Si seva ya Jellyfin",
-            "noConnection": "Imeshindwa kuunganisha na seva"
+            "empty": "",
+            "invalid": "",
+            "invalidProduct": "",
+            "noConnection": ""
         }
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Hakuna vipakuliwa",
-            "description": "Maudhui unayovipakua yataonekana hapa."
+            "heading": "",
+            "description": ""
         }
     },
     "home": {
         "errors": {
             "502": {
-                "description": "Imeshindwa kufikia seva ya Jellyfin. Hii kwa kawaida husababishwa na hitilafu ya usanidi wa proksi au Jellyfin iko nje ya mtandao."
+                "description": ""
             },
             "504": {
-                "description": "Imeshindwa kufikia seva ya Jellyfin. Hii kwa kawaida husababishwa na proksi kukosa muda wakati wa kuunganisha na Jellyfin."
+                "description": ""
             },
             "http": {
-                "heading": "Kuna kitu kimeenda vibaya!",
-                "description": "Seva ya Jellyfin imerudisha hitilafu."
+                "heading": "",
+                "description": ""
             },
             "invalidServer": {
-                "heading": "Seva si sahihi",
-                "description": "Kuna kitu kimetokea na taarifa zilizohifadhiwa za seva si sahihi. Jaribu kuondoa seva kutoka kwenye Mipangilio na kuiongeza tena."
+                "heading": "",
+                "description": ""
             },
             "offline": {
-                "heading": "Seva iko nje ya mtandao?",
-                "description": "Hitilafu wakati wa kuwasiliana na seva ya Jellyfin."
+                "heading": "",
+                "description": ""
             }
         },
-        "errorCode": "Msimbo wa hitilafu: {{errorCode}}",
-        "errorUrl": "URL: {{url}}",
-        "retry": "Jaribu tena?"
+        "errorCode": "",
+        "errorUrl": "",
+        "retry": ""
     },
     "serverHelp": {
-        "heading": "Jellyfin ni nini?",
-        "description": "Jellyfin ni suluhisho la vyombo vya habari lililojengwa na watu wa kujitolea. Inakuruhusu kupangisha vyombo vyako vya habari na kuvifikia kutoka mahali popote.\n\n\nIli kutumia mteja huu, unahitaji kupangisha seva yako mwenyewe ya Jellyfin.",
-        "learnMore": "Jifunze zaidi kuhusu jinsi ya kupangisha seva yako mwenyewe"
+        "heading": "",
+        "description": "",
+        "learnMore": ""
     },
     "settings": {
-        "downloadTranscoding": "Vipakuliwa Vilivyobadilishwa",
-        "version": "Toleo: {{version}}",
-        "keepAwake": "Weka Skrini Hai",
-        "nativeVideoPlayer": "Tumia Kicheza Video Asili",
-        "fmp4Support": "Pendelea fMP4 katika HLS",
-        "lightTheme": "Tumia Mandhari Nyepesi",
-        "systemTheme": "Tumia Mandhari ya Mfumo",
-        "rotationLock": "Kufuli ya Mzunguko",
-        "tabLabels": "Onyesha Lebo za Kichupo"
+        "downloadTranscoding": "",
+        "version": "",
+        "keepAwake": "",
+        "nativeVideoPlayer": "",
+        "fmp4Support": "",
+        "lightTheme": "",
+        "systemTheme": "",
+        "rotationLock": "",
+        "tabLabels": ""
     },
     "links": {
-        "website": "Tovuti ya Jellyfin",
-        "documentation": "Nyaraka",
-        "source": "Msimbo wa Chanzo",
-        "translate": "Tafsiri",
-        "help": "Kupata Msaada"
+        "website": "",
+        "documentation": "",
+        "source": "",
+        "translate": "",
+        "help": ""
     },
     "alerts": {
         "deleteDownloads": {
-            "title": "Futa Vipakuliwa",
-            "description": "Vitu hivi vitafutwa kabisa kutoka kwenye kifaa hiki.",
-            "confirm": "Futa Vipakuliwa {{downloadCount}}"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "deleteServer": {
-            "title": "Futa Seva",
-            "description": "Una uhakika unataka kufuta seva {{serverName}}?",
-            "confirm": "Futa"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Upakuaji Umeshindwa",
-            "description": "\"{{title}}\" imeshindwa kupakuliwa."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Upakuaji Haupatikani",
-            "description": "Upakuaji huu unaonekana kuondolewa nje ya programu ya Jellyfin."
+            "title": "",
+            "description": ""
         },
         "resetApplication": {
-            "title": "Weka Upya Programu",
-            "description": "Una uhakika unataka kuweka upya mipangilio yote?",
-            "confirm": "Weka Upya"
+            "title": "",
+            "description": "",
+            "confirm": ""
         }
     }
 }
