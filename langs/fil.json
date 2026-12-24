@@ -6,7 +6,10 @@
         "unknown": "Hindi alam",
         "delete": "I-delete",
         "edit": "I-edit",
-        "alpha": "ALPHA"
+        "alpha": "ALPHA",
+        "openInFiles": "Buksan sa Files",
+        "play": "I-play",
+        "share": "Ibahagi"
     },
     "headings": {
         "addServer": "Magdagdag ng Server",
@@ -65,13 +68,15 @@
         "lightTheme": "Gumamit ng Light na Tema",
         "systemTheme": "Gamitin ang System Theme",
         "rotationLock": "Lock ng Pag-rotation",
-        "tabLabels": "Ipakita ang Mga Label ng Tab"
+        "tabLabels": "Ipakita ang Mga Label ng Tab",
+        "downloadTranscoding": "Mga Na-transcode na Download"
     },
     "links": {
         "website": "Website ng Jellyfin",
         "documentation": "Dokumentasyon",
         "source": "Source Code",
-        "translate": "Isalin"
+        "translate": "Isalin",
+        "help": "Pagkuha ng Tulong"
     },
     "alerts": {
         "deleteServer": {
@@ -83,6 +88,25 @@
             "title": "I-reset ang Application",
             "description": "Sigurado ka bang gusto mong i-reset ang lahat ng setting?",
             "confirm": "I-reset"
+        },
+        "deleteDownloads": {
+            "title": "I-delete ang Mga Download",
+            "description": "Permanenteng mabubura ang mga item na ito mula sa device na ito.",
+            "confirm": "I-delete ang {{downloadCount}} Download"
+        },
+        "downloadFailed": {
+            "title": "Nabigo ang Download",
+            "description": "Nabigong i-download ang \"{{title}}\"."
+        },
+        "missingDownload": {
+            "title": "Nawawalang Download",
+            "description": "Mukhang inalis ang download na ito sa labas ng Jellyfin app."
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "Walang mga download",
+            "description": "Lalabas dito ang nilalaman na iyong idinownload."
         }
     }
 }
