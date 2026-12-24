@@ -17,96 +17,96 @@
         "links": "Hononga",
         "playback": "Pūrei anō",
         "downloads": "Tikiake",
-        "addServer": "Tāpiri Tūmau",
-        "servers": "Ngā Tūmau",
-        "settings": "Ngā Tautuhinga"
+        "addServer": "",
+        "servers": "",
+        "settings": ""
     },
     "home": {
         "errors": {
             "http": {
                 "heading": "Kua he tetahi mea!",
-                "description": "I whakahokia e te tūmau Jellyfin he hapa."
+                "description": ""
             },
             "502": {
-                "description": "Kāore e taea te toro atu ki te tūmau Jellyfin. Ko te take i te nuinga o te wā he hapa whirihoranga takawaenga, kua tuimotu rānei a Jellyfin."
+                "description": ""
             },
             "504": {
-                "description": "Kāore e taea te toro atu ki te tūmau Jellyfin. Ko te take i te nuinga o te wā kua pau te wā o te takawaenga i a ia e hono ana ki a Jellyfin."
+                "description": ""
             },
             "invalidServer": {
-                "heading": "He muhu te tūmau",
-                "description": "Kua puta he mea, ā, kua muhu ngā mōhiohio tūmau kua tiakina. Me ngana ki te tango i te tūmau mai i Ngā Tautuhinga, ka tāpiri anō ai."
+                "heading": "",
+                "description": ""
             },
             "offline": {
-                "heading": "Kua tuimotu te tūmau?",
-                "description": "He hapa i te whakapā atu ki te tūmau Jellyfin."
+                "heading": "",
+                "description": ""
             }
         },
-        "errorCode": "Waehere hapa: {{errorCode}}",
-        "errorUrl": "URL: {{url}}",
-        "retry": "Ngana anō?"
+        "errorCode": "",
+        "errorUrl": "",
+        "retry": ""
     },
     "addServer": {
-        "address": "Wāhitau Tūmau",
+        "address": "",
         "validation": {
-            "empty": "Kāore e taea te waiho kia puta noa a $t(addServer.address)",
-            "invalid": "He muhu a $t(addServer.address)",
-            "invalidProduct": "Ehara i te tūmau Jellyfin",
-            "noConnection": "Kāore i taea te hono atu ki te tūmau"
+            "empty": "",
+            "invalid": "",
+            "invalidProduct": "",
+            "noConnection": ""
         }
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Kāore he tikiake",
-            "description": "Ka puta mai ki konei ngā ihirangi ka tikiakehia e koe."
+            "heading": "",
+            "description": ""
         }
     },
     "serverHelp": {
-        "heading": "He aha a Jellyfin?",
-        "description": "Ko Jellyfin te otinga pāpāho i hangaia e ngā tūao. Ka āhei koe ki te whakahaere i ō ake pāpāho, ā, ka taea e koe te uru atu ki aua mea mai i ngā wāhi katoa.\n\n\nKia taea ai e koe te whakamahi i tēnei kiritaki, me whakahaere koe i tō ake tūmau Jellyfin.",
-        "learnMore": "Ako atu mō te whakahaere i tō ake tūmau"
+        "heading": "",
+        "description": "",
+        "learnMore": ""
     },
     "settings": {
-        "downloadTranscoding": "Ngā Tikiake Kua Whakawhitinga",
-        "version": "Putanga: {{version}}",
-        "keepAwake": "Kia Mataara Tonu te Mata",
-        "nativeVideoPlayer": "Whakamahia te Pūtākaro Ataata Taketake",
-        "fmp4Support": "Whakamahia te fMP4 i roto i te HLS",
-        "lightTheme": "Whakamahia te Kaupapa Mārama",
-        "systemTheme": "Whakamahia te Kaupapa o te Pūnaha",
-        "rotationLock": "Maukati Hurihanga",
-        "tabLabels": "Whakaatu i ngā Tapanga Ripanga"
+        "downloadTranscoding": "",
+        "version": "",
+        "keepAwake": "",
+        "nativeVideoPlayer": "",
+        "fmp4Support": "",
+        "lightTheme": "",
+        "systemTheme": "",
+        "rotationLock": "",
+        "tabLabels": ""
     },
     "links": {
-        "website": "Paetukutuku Jellyfin",
-        "documentation": "Tuhinga",
-        "source": "Waehere Puna",
-        "translate": "Whakamāori",
-        "help": "Te Whiwhi Āwhina"
+        "website": "",
+        "documentation": "",
+        "source": "",
+        "translate": "",
+        "help": ""
     },
     "alerts": {
         "deleteDownloads": {
-            "title": "Mukua Ngā Tikiake",
-            "description": "Ka mukua mārika ēnei mea mai i tēnei pūrere.",
-            "confirm": "Mukua {{downloadCount}} Tikiake"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "deleteServer": {
-            "title": "Mukua te Tūmau",
-            "description": "Kei te tino hiahia koe ki te muku i te tūmau {{serverName}}?",
-            "confirm": "Mukua"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "I Rahua te Tikiake",
-            "description": "I rahua te tikiake o \"{{title}}\"."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Tikiake Ngaro",
-            "description": "Te āhua nei kua tangohia tēnei tikiake i waho o te taupānga Jellyfin."
+            "title": "",
+            "description": ""
         },
         "resetApplication": {
-            "title": "Tautuhi Anō i te Taupānga",
-            "description": "Kei te tino hiahia koe ki te tautuhi anō i ngā tautuhinga katoa?",
-            "confirm": "Tautuhi Anō"
+            "title": "",
+            "description": "",
+            "confirm": ""
         }
     }
 }
