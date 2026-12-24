@@ -6,7 +6,10 @@
         "unknown": "Anhysbys",
         "edit": "Golygu",
         "delete": "Dileu",
-        "alpha": "ALPHA"
+        "alpha": "ALPHA",
+        "openInFiles": "Agor yn Ffeiliau",
+        "play": "Chwarae",
+        "share": "Rhannu"
     },
     "headings": {
         "addServer": "Adio Gweinydd",
@@ -65,13 +68,15 @@
         "lightTheme": "Defnyddio Thema Golau",
         "systemTheme": "Defnyddio Thema System",
         "rotationLock": "Cloi Cylchdroi",
-        "tabLabels": "Dangos Labeli Tab"
+        "tabLabels": "Dangos Labeli Tab",
+        "downloadTranscoding": "Lawrlwythiadau Trawsgodio"
     },
     "links": {
         "website": "Gwefan Jellyfin",
         "documentation": "Dogfennaeth",
         "source": "Ffynhonnell Cod",
-        "translate": "Cyfieithu"
+        "translate": "Cyfieithu",
+        "help": "Cael Cymorth"
     },
     "alerts": {
         "deleteServer": {
@@ -83,6 +88,25 @@
             "title": "Ailosod y rhaglen",
             "description": "Ydych chi'n siwr eich fod am ailosod pob gosodiad?",
             "confirm": "Ailosod"
+        },
+        "deleteDownloads": {
+            "title": "Dileu Lawrlwythiadau",
+            "description": "Bydd yr eitemau hyn yn cael eu dileu'n barhaol o'r ddyfais hon.",
+            "confirm": "Dileu {{downloadCount}} Lawrlwythiad"
+        },
+        "downloadFailed": {
+            "title": "Methodd y Lawrlwythiad",
+            "description": "Methodd lawrlwytho \"{{title}}\"."
+        },
+        "missingDownload": {
+            "title": "Lawrlwythiad ar Goll",
+            "description": "Ymddengys bod y lawrlwythiad hwn wedi'i dynnu y tu allan i'r ap Jellyfin."
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "Dim lawrlwythiadau",
+            "description": "Bydd y cynnwys rydych yn ei lawrlwytho yn ymddangos yma."
         }
     }
 }
