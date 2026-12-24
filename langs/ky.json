@@ -1,112 +1,112 @@
 {
     "common": {
-        "alpha": "ALPHA",
-        "beta": "BETA",
-        "cancel": "Жокко чыгаруу",
-        "delete": "Жок кылуу",
-        "edit": "Оңдоо",
-        "ok": "Макул",
-        "openInFiles": "Файлдарда ачуу",
-        "play": "Ойнотуу",
-        "share": "Бөлүшүү",
-        "unknown": "Белгисиз"
+        "alpha": "",
+        "beta": "",
+        "cancel": "",
+        "delete": "",
+        "edit": "",
+        "ok": "",
+        "openInFiles": "",
+        "play": "",
+        "share": "",
+        "unknown": ""
     },
     "headings": {
-        "addServer": "Сервер кошуу",
-        "appearance": "Көрүнүш",
-        "downloads": "Жүктөп алуулар",
-        "home": "Башкы бет",
-        "links": "Шилтемелер",
-        "playback": "Ойнотуу",
-        "servers": "Серверлер",
-        "settings": "Жөндөөлөр"
+        "addServer": "",
+        "appearance": "",
+        "downloads": "",
+        "home": "",
+        "links": "",
+        "playback": "",
+        "servers": "",
+        "settings": ""
     },
     "addServer": {
-        "address": "Сервердин дареги",
+        "address": "",
         "validation": {
-            "empty": "$t(addServer.address) бош болбошу керек",
-            "invalid": "$t(addServer.address) жараксыз",
-            "invalidProduct": "Бул Jellyfin сервери эмес",
-            "noConnection": "Серверге туташуу мүмкүн болбоду"
+            "empty": "",
+            "invalid": "",
+            "invalidProduct": "",
+            "noConnection": ""
         }
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Жүктөп алуулар жок",
-            "description": "Жүктөп алган мазмунуңуз бул жерде көрүнөт."
+            "heading": "",
+            "description": ""
         }
     },
     "home": {
         "errors": {
             "502": {
-                "description": "Jellyfin серверине жетүү мүмкүн болбоду. Бул көбүнчө прокси конфигурациясынын катасынан же Jellyfin оффлайн болгондуктан болот."
+                "description": ""
             },
             "504": {
-                "description": "Jellyfin серверине жетүү мүмкүн болбоду. Бул көбүнчө Jellyfin'ге туташуу учурунда проксинин убактысы бүткөндүктөн болот."
+                "description": ""
             },
             "http": {
-                "heading": "Бир нерсе туура эмес болду!",
-                "description": "Jellyfin сервери ката кайтарды."
+                "heading": "",
+                "description": ""
             },
             "invalidServer": {
-                "heading": "Сервер жараксыз",
-                "description": "Бир нерсе болду жана сакталган сервер маалыматы жараксыз. Серверди Жөндөөлөрдөн алып салып, кайра кошуп көрүңүз."
+                "heading": "",
+                "description": ""
             },
             "offline": {
-                "heading": "Сервер оффлайнбы?",
-                "description": "Jellyfin сервери менен байланышууда ката."
+                "heading": "",
+                "description": ""
             }
         },
-        "errorCode": "Ката коду: {{errorCode}}",
-        "errorUrl": "URL: {{url}}",
-        "retry": "Кайра аракет кыласызбы?"
+        "errorCode": "",
+        "errorUrl": "",
+        "retry": ""
     },
     "serverHelp": {
-        "heading": "Jellyfin деген эмне?",
-        "description": "Jellyfin — ыктыярчылар тарабынан түзүлгөн медиа чечим. Ал өз медиаңызды жайгаштырууга жана ага каалаган жерден жетүүгө мүмкүндүк берет.\n\n\nБул клиентти колдонуу үчүн өзүңүздүн Jellyfin сервериңизди жайгаштырышыңыз керек.",
-        "learnMore": "Өз сервериңизди кантип жайгаштыруу тууралуу көбүрөөк билүү"
+        "heading": "",
+        "description": "",
+        "learnMore": ""
     },
     "settings": {
-        "downloadTranscoding": "Транскоддолгон жүктөп алуулар",
-        "version": "Версия: {{version}}",
-        "keepAwake": "Экранды күйүк кармоо",
-        "nativeVideoPlayer": "Түпнуска видео ойноткучту колдонуу",
-        "fmp4Support": "HLS'те fMP4'тү артык көрүү",
-        "lightTheme": "Ачык теманы колдонуу",
-        "systemTheme": "Системалык теманы колдонуу",
-        "rotationLock": "Айланууну кулпулоо",
-        "tabLabels": "Өтмөк белгилерин көрсөтүү"
+        "downloadTranscoding": "",
+        "version": "",
+        "keepAwake": "",
+        "nativeVideoPlayer": "",
+        "fmp4Support": "",
+        "lightTheme": "",
+        "systemTheme": "",
+        "rotationLock": "",
+        "tabLabels": ""
     },
     "links": {
-        "website": "Jellyfin веб-сайты",
-        "documentation": "Документация",
-        "source": "Баштапкы код",
-        "translate": "Которуу",
-        "help": "Жардам алуу"
+        "website": "",
+        "documentation": "",
+        "source": "",
+        "translate": "",
+        "help": ""
     },
     "alerts": {
         "deleteDownloads": {
-            "title": "Жүктөп алууларды жок кылуу",
-            "description": "Бул элементтер бул түзмөктөн биротоло жок кылынат.",
-            "confirm": "{{downloadCount}} жүктөп алууну жок кылуу"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "deleteServer": {
-            "title": "Серверди жок кылуу",
-            "description": "{{serverName}} серверин жок кылууну каалайсызбы?",
-            "confirm": "Жок кылуу"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Жүктөп алуу ишке ашпады",
-            "description": "\"{{title}}\" жүктөп алынбады."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Жүктөп алуу жок",
-            "description": "Бул жүктөп алуу Jellyfin колдонмосунан тышкары жок кылынган окшойт."
+            "title": "",
+            "description": ""
         },
         "resetApplication": {
-            "title": "Колдонмону баштапкы абалга келтирүү",
-            "description": "Бардык жөндөөлөрдү баштапкы абалга келтирүүнү каалайсызбы?",
-            "confirm": "Баштапкы абалга келтирүү"
+            "title": "",
+            "description": "",
+            "confirm": ""
         }
     }
 }
