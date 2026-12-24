@@ -6,10 +6,10 @@
         "beta": "BETA",
         "edit": "Öñdeu",
         "delete": "Joiu",
-        "alpha": "ALPHA",
-        "openInFiles": "Failylda aşu",
-        "play": "Oinatu",
-        "share": "Bölısu"
+        "alpha": "",
+        "openInFiles": "",
+        "play": "",
+        "share": ""
     },
     "headings": {
         "addServer": "Serverdı üsteu",
@@ -64,14 +64,14 @@
         "systemTheme": "Jüielik taqyrypty paidalanu",
         "nativeVideoPlayer": "Negızgı beine oinatqyşty paidalanu",
         "fmp4Support": "HLS ışınde fMP4 üşın qalau",
-        "downloadTranscoding": "Transkodingdelgen jükteuler"
+        "downloadTranscoding": ""
     },
     "links": {
         "website": "Jellyfin ueb-saity",
         "documentation": "Qūjattama",
         "source": "Bastapqy kody",
         "translate": "Tärjımeleu",
-        "help": "Kömek alu"
+        "help": ""
     },
     "alerts": {
         "deleteServer": {
@@ -85,17 +85,17 @@
             "confirm": "Ysyru"
         },
         "deleteDownloads": {
-            "title": "Jükteulerdi joiu",
-            "description": "Bul elementter osy qūrylymdan bırjola joilyp ketedı.",
-            "confirm": "{{downloadCount}} jükteudı joiu"
+            "title": "",
+            "description": "",
+            "confirm": ""
         },
         "downloadFailed": {
-            "title": "Jükteu sätsız aıaqtaldy",
-            "description": "\"{{title}}\" jükteu sätsız aıaqtaldy."
+            "title": "",
+            "description": ""
         },
         "missingDownload": {
-            "title": "Jükteu joq",
-            "description": "Bul jükteu Jellyfin qosymşasyndan tys jerde joilyp qoiğan sıäqty."
+            "title": "",
+            "description": ""
         }
     },
     "serverHelp": {
@@ -105,8 +105,8 @@
     },
     "downloads": {
         "noDownloads": {
-            "heading": "Jükteuler joq",
-            "description": "Jüktep alğan mazmunyñyz osy jerde körinedi."
+            "heading": "",
+            "description": ""
         }
     }
 }
