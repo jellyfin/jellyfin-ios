@@ -1,1 +1,112 @@
-{}
+{
+    "common": {
+        "alpha": "ALPHA",
+        "beta": "BETA",
+        "cancel": "Ləğv et",
+        "delete": "Sil",
+        "edit": "Redaktə et",
+        "ok": "OK",
+        "openInFiles": "Fayllarda aç",
+        "play": "Oynat",
+        "share": "Paylaş",
+        "unknown": "Naməlum"
+    },
+    "headings": {
+        "addServer": "Server əlavə et",
+        "appearance": "Görünüş",
+        "downloads": "Yükləmələr",
+        "home": "Ana səhifə",
+        "links": "Keçidlər",
+        "playback": "Oynatma",
+        "servers": "Serverlər",
+        "settings": "Parametrlər"
+    },
+    "addServer": {
+        "address": "Server ünvanı",
+        "validation": {
+            "empty": "$t(addServer.address) boş ola bilməz",
+            "invalid": "$t(addServer.address) yanlışdır",
+            "invalidProduct": "Jellyfin serveri deyil",
+            "noConnection": "Serverə qoşulmaq mümkün olmadı"
+        }
+    },
+    "downloads": {
+        "noDownloads": {
+            "heading": "Yükləmə yoxdur",
+            "description": "Yüklədiyiniz məzmun burada görünəcək."
+        }
+    },
+    "home": {
+        "errors": {
+            "502": {
+                "description": "Jellyfin serverinə çatmaq mümkün olmadı. Bu, adətən proksi konfiqurasiya xətası və ya Jellyfin-in oflayn olması səbəbindən baş verir."
+            },
+            "504": {
+                "description": "Jellyfin serverinə çatmaq mümkün olmadı. Bu, adətən proksinin Jellyfin-ə qoşularkən vaxtının bitməsi səbəbindən baş verir."
+            },
+            "http": {
+                "heading": "Nəsə səhv getdi!",
+                "description": "Jellyfin serveri xəta qaytardı."
+            },
+            "invalidServer": {
+                "heading": "Server yanlışdır",
+                "description": "Nəsə baş verdi və saxlanılmış server məlumatı yanlışdır. Serveri Parametrlərdən silib yenidən əlavə etməyə çalışın."
+            },
+            "offline": {
+                "heading": "Server oflayndır?",
+                "description": "Jellyfin serveri ilə əlaqə xətası."
+            }
+        },
+        "errorCode": "Xəta kodu: {{errorCode}}",
+        "errorUrl": "URL: {{url}}",
+        "retry": "Yenidən cəhd edilsin?"
+    },
+    "serverHelp": {
+        "heading": "Jellyfin nədir?",
+        "description": "Jellyfin könüllülər tərəfindən hazırlanmış media həllidir. O, öz medianızı yerləşdirməyə və istənilən yerdən ona çıxış əldə etməyə imkan verir.\n\n\nBu müştəridən istifadə etmək üçün öz Jellyfin serverinizi yerləşdirməlisiniz.",
+        "learnMore": "Öz serverinizi necə yerləşdirmək barədə daha çox öyrənin"
+    },
+    "settings": {
+        "downloadTranscoding": "Transkodlaşdırılmış yükləmələr",
+        "version": "Versiya: {{version}}",
+        "keepAwake": "Ekranı oyaq saxla",
+        "nativeVideoPlayer": "Yerli video pleyerdən istifadə et",
+        "fmp4Support": "HLS-də fMP4-ə üstünlük ver",
+        "lightTheme": "Açıq temadan istifadə et",
+        "systemTheme": "Sistem temasından istifadə et",
+        "rotationLock": "Fırlanma kilidi",
+        "tabLabels": "Tab etiketlərini göstər"
+    },
+    "links": {
+        "website": "Jellyfin vebsaytı",
+        "documentation": "Sənədləşmə",
+        "source": "Mənbə kodu",
+        "translate": "Tərcümə et",
+        "help": "Kömək almaq"
+    },
+    "alerts": {
+        "deleteDownloads": {
+            "title": "Yükləmələri sil",
+            "description": "Bu elementlər bu cihazdan birdəfəlik silinəcək.",
+            "confirm": "{{downloadCount}} yükləməni sil"
+        },
+        "deleteServer": {
+            "title": "Serveri sil",
+            "description": "{{serverName}} serverini silmək istədiyinizə əminsiniz?",
+            "confirm": "Sil"
+        },
+        "downloadFailed": {
+            "title": "Yükləmə uğursuz oldu",
+            "description": "\"{{title}}\" yüklənə bilmədi."
+        },
+        "missingDownload": {
+            "title": "Yükləmə tapılmadı",
+            "description": "Bu yükləmə Jellyfin tətbiqindən kənarda silinmiş görünür."
+        },
+        "resetApplication": {
+            "title": "Tətbiqi sıfırla",
+            "description": "Bütün parametrləri sıfırlamaq istədiyinizə əminsiniz?",
+            "confirm": "Sıfırla"
+        }
+    }
+}
