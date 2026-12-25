@@ -63,8 +63,7 @@
         "systemTheme": "از تم سیستم استفاده کنید",
         "lightTheme": "از تم روشن استفاده کنید",
         "fmp4Support": "fMP4 را در HLS ترجیح دهید",
-        "nativeVideoPlayer": "استفاده از پخش کننده ویدیوی بومی",
-        "downloadTranscoding": ""
+        "nativeVideoPlayer": "استفاده از پخش کننده ویدیوی بومی"
     },
     "links": {
         "website": "سایت جلی‌فین",
@@ -88,14 +87,6 @@
             "title": "حذف دانلودها",
             "description": "این آیتم ها کاملاً از این دستگاه حذف خواهند شد.",
             "confirm": "حذف {{downloadCount}} دانلود"
-        },
-        "downloadFailed": {
-            "title": "",
-            "description": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
         }
     },
     "serverHelp": {

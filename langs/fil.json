@@ -6,10 +6,7 @@
         "unknown": "Hindi alam",
         "delete": "I-delete",
         "edit": "I-edit",
-        "alpha": "ALPHA",
-        "openInFiles": "",
-        "play": "",
-        "share": ""
+        "alpha": "ALPHA"
     },
     "headings": {
         "addServer": "Magdagdag ng Server",
@@ -68,15 +65,13 @@
         "lightTheme": "Gumamit ng Light na Tema",
         "systemTheme": "Gamitin ang System Theme",
         "rotationLock": "Lock ng Pag-rotation",
-        "tabLabels": "Ipakita ang Mga Label ng Tab",
-        "downloadTranscoding": ""
+        "tabLabels": "Ipakita ang Mga Label ng Tab"
     },
     "links": {
         "website": "Website ng Jellyfin",
         "documentation": "Dokumentasyon",
         "source": "Source Code",
-        "translate": "Isalin",
-        "help": ""
+        "translate": "Isalin"
     },
     "alerts": {
         "deleteServer": {
@@ -88,25 +83,6 @@
             "title": "I-reset ang Application",
             "description": "Sigurado ka bang gusto mong i-reset ang lahat ng setting?",
             "confirm": "I-reset"
-        },
-        "deleteDownloads": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "downloadFailed": {
-            "title": "",
-            "description": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
-        }
-    },
-    "downloads": {
-        "noDownloads": {
-            "heading": "",
-            "description": ""
         }
     }
 }

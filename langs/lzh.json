@@ -5,11 +5,7 @@
         "delete": "zh/cn",
         "edit": "zh/cn",
         "ok": "🆗",
-        "unknown": "未知",
-        "alpha": "",
-        "openInFiles": "",
-        "play": "",
-        "share": ""
+        "unknown": "未知"
     },
     "headings": {
         "addServer": "正价服务器",
@@ -18,95 +14,6 @@
         "home": "首页",
         "links": "链接",
         "playback": "再生",
-        "servers": "服务器",
-        "settings": ""
-    },
-    "addServer": {
-        "address": "",
-        "validation": {
-            "empty": "",
-            "invalid": "",
-            "invalidProduct": "",
-            "noConnection": ""
-        }
-    },
-    "downloads": {
-        "noDownloads": {
-            "heading": "",
-            "description": ""
-        }
-    },
-    "home": {
-        "errors": {
-            "502": {
-                "description": ""
-            },
-            "504": {
-                "description": ""
-            },
-            "http": {
-                "heading": "",
-                "description": ""
-            },
-            "invalidServer": {
-                "heading": "",
-                "description": ""
-            },
-            "offline": {
-                "heading": "",
-                "description": ""
-            }
-        },
-        "errorCode": "",
-        "errorUrl": "",
-        "retry": ""
-    },
-    "serverHelp": {
-        "heading": "",
-        "description": "",
-        "learnMore": ""
-    },
-    "settings": {
-        "downloadTranscoding": "",
-        "version": "",
-        "keepAwake": "",
-        "nativeVideoPlayer": "",
-        "fmp4Support": "",
-        "lightTheme": "",
-        "systemTheme": "",
-        "rotationLock": "",
-        "tabLabels": ""
-    },
-    "links": {
-        "website": "",
-        "documentation": "",
-        "source": "",
-        "translate": "",
-        "help": ""
-    },
-    "alerts": {
-        "deleteDownloads": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "deleteServer": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "downloadFailed": {
-            "title": "",
-            "description": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
-        },
-        "resetApplication": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        }
+        "servers": "服务器"
     }
 }

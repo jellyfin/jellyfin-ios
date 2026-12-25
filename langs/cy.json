@@ -6,10 +6,7 @@
         "unknown": "Anhysbys",
         "edit": "Golygu",
         "delete": "Dileu",
-        "alpha": "ALPHA",
-        "openInFiles": "",
-        "play": "",
-        "share": ""
+        "alpha": "ALPHA"
     },
     "headings": {
         "addServer": "Adio Gweinydd",
@@ -68,15 +65,13 @@
         "lightTheme": "Defnyddio Thema Golau",
         "systemTheme": "Defnyddio Thema System",
         "rotationLock": "Cloi Cylchdroi",
-        "tabLabels": "Dangos Labeli Tab",
-        "downloadTranscoding": ""
+        "tabLabels": "Dangos Labeli Tab"
     },
     "links": {
         "website": "Gwefan Jellyfin",
         "documentation": "Dogfennaeth",
         "source": "Ffynhonnell Cod",
-        "translate": "Cyfieithu",
-        "help": ""
+        "translate": "Cyfieithu"
     },
     "alerts": {
         "deleteServer": {
@@ -88,25 +83,6 @@
             "title": "Ailosod y rhaglen",
             "description": "Ydych chi'n siwr eich fod am ailosod pob gosodiad?",
             "confirm": "Ailosod"
-        },
-        "deleteDownloads": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "downloadFailed": {
-            "title": "",
-            "description": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
-        }
-    },
-    "downloads": {
-        "noDownloads": {
-            "heading": "",
-            "description": ""
         }
     }
 }

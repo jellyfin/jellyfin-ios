@@ -16,97 +16,13 @@
         "home": "Kainga",
         "links": "Hononga",
         "playback": "Pūrei anō",
-        "downloads": "Tikiake",
-        "addServer": "",
-        "servers": "",
-        "settings": ""
+        "downloads": "Tikiake"
     },
     "home": {
         "errors": {
             "http": {
-                "heading": "Kua he tetahi mea!",
-                "description": ""
-            },
-            "502": {
-                "description": ""
-            },
-            "504": {
-                "description": ""
-            },
-            "invalidServer": {
-                "heading": "",
-                "description": ""
-            },
-            "offline": {
-                "heading": "",
-                "description": ""
+                "heading": "Kua he tetahi mea!"
             }
-        },
-        "errorCode": "",
-        "errorUrl": "",
-        "retry": ""
-    },
-    "addServer": {
-        "address": "",
-        "validation": {
-            "empty": "",
-            "invalid": "",
-            "invalidProduct": "",
-            "noConnection": ""
-        }
-    },
-    "downloads": {
-        "noDownloads": {
-            "heading": "",
-            "description": ""
-        }
-    },
-    "serverHelp": {
-        "heading": "",
-        "description": "",
-        "learnMore": ""
-    },
-    "settings": {
-        "downloadTranscoding": "",
-        "version": "",
-        "keepAwake": "",
-        "nativeVideoPlayer": "",
-        "fmp4Support": "",
-        "lightTheme": "",
-        "systemTheme": "",
-        "rotationLock": "",
-        "tabLabels": ""
-    },
-    "links": {
-        "website": "",
-        "documentation": "",
-        "source": "",
-        "translate": "",
-        "help": ""
-    },
-    "alerts": {
-        "deleteDownloads": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "deleteServer": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "downloadFailed": {
-            "title": "",
-            "description": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
-        },
-        "resetApplication": {
-            "title": "",
-            "description": "",
-            "confirm": ""
         }
     }
 }

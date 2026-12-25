@@ -5,11 +5,7 @@
         "unknown": "Nekonata",
         "beta": "BETA",
         "edit": "Redaktu",
-        "delete": "Forigu",
-        "alpha": "",
-        "openInFiles": "",
-        "play": "",
-        "share": ""
+        "delete": "Forigu"
     },
     "headings": {
         "addServer": "Aldoni Servilon",
@@ -68,15 +64,13 @@
         "lightTheme": "Uzi Luman Temon",
         "systemTheme": "Uzi Sisteman Temon",
         "rotationLock": "Turnoŝlosigo",
-        "tabLabels": "Montri Tab Etikedojn",
-        "downloadTranscoding": ""
+        "tabLabels": "Montri Tab Etikedojn"
     },
     "links": {
         "website": "Jellyfin Retejo",
         "documentation": "Dokumentaro",
         "source": "Fonto de Kodo",
-        "translate": "Traduki",
-        "help": ""
+        "translate": "Traduki"
     },
     "alerts": {
         "deleteServer": {
@@ -88,25 +82,6 @@
             "title": "Restarigi Aplikaĵon",
             "description": "Ĉu vi certas, ke vi volas restarigi ĉiujn parametrojn?",
             "confirm": "Restarigu"
-        },
-        "deleteDownloads": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "downloadFailed": {
-            "title": "",
-            "description": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
-        }
-    },
-    "downloads": {
-        "noDownloads": {
-            "heading": "",
-            "description": ""
         }
     }
 }

@@ -61,10 +61,7 @@
         "nativeVideoPlayer": "Gunakan Pemain Video Asli",
         "lightTheme": "Gunakan Tema Cerah",
         "systemTheme": "Gunakan Tema Sistem",
-        "rotationLock": "Kunci Putaran",
-        "downloadTranscoding": "",
-        "fmp4Support": "",
-        "tabLabels": ""
+        "rotationLock": "Kunci Putaran"
     },
     "alerts": {
         "resetApplication": {
@@ -75,20 +72,6 @@
         "downloadFailed": {
             "description": "\"{{title}}\" gagal untuk dimuat turun.",
             "title": "Muat turun Gagal"
-        },
-        "deleteDownloads": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "deleteServer": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
         }
     },
     "downloads": {
@@ -99,14 +82,9 @@
     },
     "serverHelp": {
         "heading": "Apa itu Jellyfin?",
-        "description": "Jellyfin ialah penyelesaian media yang dibangunkan oleh sukarelawan. Ia membolehkan anda menghoskan media anda sendiri dan mengaksesnya dari mana-mana sahaja.\n\n\nUntuk menggunakan klien ini, anda perlu menghoskan pelayan Jellyfin anda sendiri.",
-        "learnMore": ""
+        "description": "Jellyfin ialah penyelesaian media yang dibangunkan oleh sukarelawan. Ia membolehkan anda menghoskan media anda sendiri dan mengaksesnya dari mana-mana sahaja.\n\n\nUntuk menggunakan klien ini, anda perlu menghoskan pelayan Jellyfin anda sendiri."
     },
     "links": {
-        "website": "Laman Web Jellyfin",
-        "documentation": "",
-        "source": "",
-        "translate": "",
-        "help": ""
+        "website": "Laman Web Jellyfin"
     }
 }

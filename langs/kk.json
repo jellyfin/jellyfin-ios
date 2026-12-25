@@ -5,11 +5,7 @@
         "ok": "Jaraidy",
         "beta": "BETA",
         "edit": "Öñdeu",
-        "delete": "Joiu",
-        "alpha": "",
-        "openInFiles": "",
-        "play": "",
-        "share": ""
+        "delete": "Joiu"
     },
     "headings": {
         "addServer": "Serverdı üsteu",
@@ -63,15 +59,13 @@
         "lightTheme": "Aqşyl taqyrypty paidalanu",
         "systemTheme": "Jüielik taqyrypty paidalanu",
         "nativeVideoPlayer": "Negızgı beine oinatqyşty paidalanu",
-        "fmp4Support": "HLS ışınde fMP4 üşın qalau",
-        "downloadTranscoding": ""
+        "fmp4Support": "HLS ışınde fMP4 üşın qalau"
     },
     "links": {
         "website": "Jellyfin ueb-saity",
         "documentation": "Qūjattama",
         "source": "Bastapqy kody",
-        "translate": "Tärjımeleu",
-        "help": ""
+        "translate": "Tärjımeleu"
     },
     "alerts": {
         "deleteServer": {
@@ -83,30 +77,11 @@
             "title": "Qoldanbany ysyru",
             "description": "Barlyq parametrlerdı şynymen ysyrğyñyz kele me?",
             "confirm": "Ysyru"
-        },
-        "deleteDownloads": {
-            "title": "",
-            "description": "",
-            "confirm": ""
-        },
-        "downloadFailed": {
-            "title": "",
-            "description": ""
-        },
-        "missingDownload": {
-            "title": "",
-            "description": ""
         }
     },
     "serverHelp": {
         "description": "Jellyfın - erıktıler arqyly qūrylğan tasyğyşderektılik şeşım. Būl tasyğyşderekterdı ornalastyruğa jäne kezkelgen jerden qatynauğa mümkındık beredı.\n\n\nBūl tūtynğyşty paidalanu üşın jeke Jellyfın serverıñızdı ornalastyruyñyz qajet.",
         "learnMore": "Jeke serverdı qalay ornalastyru turaly köbırek bılıñız",
         "heading": "Jellyfin degenımız ne?"
-    },
-    "downloads": {
-        "noDownloads": {
-            "heading": "",
-            "description": ""
-        }
     }
 }
