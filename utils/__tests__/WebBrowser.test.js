@@ -23,10 +23,18 @@ describe('WebBrowser', () => {
 			await openBrowser('https://foobar');
 
 			expect(WebBrowser.openBrowserAsync.mock.calls).toHaveLength(1);
-			expect(WebBrowser.openBrowserAsync.mock.calls[0][0]).toBe('https://foobar');
+			expect(WebBrowser.openBrowserAsync.mock.calls[0][0]).toBe('https://foobar/');
 			expect(WebBrowser.openBrowserAsync.mock.calls[0][1].toolbarColor).toBe(Colors.blackish);
 			expect(WebBrowser.openBrowserAsync.mock.calls[0][1].controlsColor).toBe(Colors.blue);
 		});
+
+		it.each([ '/sso/OIDC/start/authelia', 'https://', 'mailto:help@example.com' ])(
+			'should not open unsupported URL %s', async (url) => {
+				await openBrowser(url);
+
+				expect(WebBrowser.openBrowserAsync).not.toHaveBeenCalled();
+			}
+		);
 
 		it('should call dismiss reopen when already presented', async () => {
 			WebBrowser.openBrowserAsync.mockRejectedValueOnce(new Error('Another WebBrowser is already being presented.'));
