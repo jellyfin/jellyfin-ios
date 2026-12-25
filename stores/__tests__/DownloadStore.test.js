@@ -10,6 +10,7 @@
 import { renderHook } from '@testing-library/react';
 import { act } from '@testing-library/react-native';
 
+import { DownloadStatus } from '../../features/downloads/constants/DownloadStatus';
 import DownloadModel from '../../models/DownloadModel';
 import { deserialize, useDownloadStore } from '../DownloadStore';
 
@@ -103,6 +104,53 @@ describe('DownloadStore', () => {
 		expect(store.result.current.getNewDownloadCount()).toBe(1);
 		TEST_MODEL_2.isNew = false;
 		expect(store.result.current.getNewDownloadCount()).toBe(0);
+	});
+
+	it('should reset failed downloads to pending when retried', () => {
+		const model = new DownloadModel(
+			{ Id: 'retry-id', ServerId: 'server-id', Name: 'retry' },
+			'https://example.com/',
+			'api-key',
+			'retry.mkv',
+			'https://example.com/download'
+		);
+		model.status = DownloadStatus.Failed;
+
+		act(() => {
+			store.result.current.add(model);
+		});
+		const downloadsBefore = store.result.current.downloads;
+
+		act(() => {
+			store.result.current.retry(model);
+		});
+
+		expect(store.result.current.downloads.get(model.key).status).toBe(DownloadStatus.Pending);
+		// A new Map is set so subscribers (the download queue) are notified
+		expect(store.result.current.downloads).not.toBe(downloadsBefore);
+	});
+
+	it('should not retry downloads that have not failed', () => {
+		const model = new DownloadModel(
+			{ Id: 'complete-id', ServerId: 'server-id', Name: 'complete' },
+			'https://example.com/',
+			'api-key',
+			'complete.mkv',
+			'https://example.com/download'
+		);
+		model.status = DownloadStatus.Complete;
+
+		act(() => {
+			store.result.current.add(model);
+		});
+		const downloadsBefore = store.result.current.downloads;
+
+		act(() => {
+			store.result.current.retry(model);
+		});
+
+		expect(model.status).toBe(DownloadStatus.Complete);
+		expect(store.result.current.downloads).toBe(downloadsBefore);
 	});
 });
 

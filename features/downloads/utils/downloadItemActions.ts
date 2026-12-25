@@ -24,6 +24,14 @@ export const getDownloadItemActions = (download: DownloadModel): DownloadItemAct
 
 	return [
 		{
+			id: DownloadAction.Retry,
+			title: 'common.retry',
+			image: 'arrow.clockwise',
+			isDefault: true,
+			isEnabled: true,
+			isSupported: download.status === DownloadStatus.Failed
+		},
+		{
 			id: DownloadAction.PlayInApp,
 			title: 'common.play',
 			image: 'play',
