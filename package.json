@@ -2,7 +2,7 @@
   "name": "jellyfin-ios",
   "version": "1.8.1",
   "scripts": {
-    "postinstall": "git apply patches/boost1760.patch || true",
+    "postinstall": "(git apply patches/boost1760.patch || true) && (git apply --reverse --check -q patches/react-native-51988.patch || git apply patches/react-native-51988.patch)",
     "start": "expo start --dev-client",
     "android": "expo run:android",
     "ios": "expo run:ios",
