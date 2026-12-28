@@ -3,11 +3,15 @@
 exports[`NativeShellWebView should render correctly 1`] = `
 <RCTScrollView
   collapsable={false}
+  contentContainerStyle={
+    Object {
+      "flex": 1,
+    }
+  }
   handlerTag={1}
   handlerType="NativeViewGestureHandler"
   onGestureHandlerEvent={[Function]}
   onGestureHandlerStateChange={[Function]}
-  onLayout={[Function]}
   refreshControl={
     <RefreshControlMock
       enabled={true}
@@ -20,7 +24,6 @@ exports[`NativeShellWebView should render correctly 1`] = `
   style={
     Object {
       "flex": 1,
-      "height": "100%",
     }
   }
 >
@@ -111,7 +114,6 @@ true;
             },
             Object {
               "flex": 1,
-              "height": 1334,
             },
           ]
         }
