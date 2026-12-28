@@ -54,6 +54,23 @@
     <string>Allow $(PRODUCT_NAME) to access your microphone</string>
     <key>RCTRootViewBackgroundColor</key>
     <integer>4279242768</integer>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+      <key>UIApplicationSupportsMultipleScenes</key>
+      <false/>
+      <key>UISceneConfigurations</key>
+      <dict>
+        <key>UIWindowSceneSessionRoleApplication</key>
+        <array>
+          <dict>
+            <key>UISceneConfigurationName</key>
+            <string>Jellyfin</string>
+            <key>UISceneDelegateClassName</key>
+            <string>JellyfinSceneDelegate</string>
+          </dict>
+        </array>
+      </dict>
+    </dict>
     <key>UIBackgroundModes</key>
     <array>
       <string>audio</string>
