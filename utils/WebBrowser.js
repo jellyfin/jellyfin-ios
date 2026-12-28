@@ -34,7 +34,7 @@ export async function openBrowser(url, options) {
 		if (err.message === 'Another WebBrowser is already being presented.') {
 			try {
 				WebBrowser.dismissBrowser();
-				return WebBrowser.openBrowserAsync(destination.href, finalOptions);
+				return await WebBrowser.openBrowserAsync(destination.href, finalOptions);
 			} catch (retryErr) {
 				console.warn('Could not dismiss and reopen browser', retryErr);
 			}
