@@ -111,8 +111,23 @@ window.NativeShell = {
 	},
 
 	openUrl: function(url, target) {
+		if (typeof url !== 'string' || !url.trim()) return;
+
+		let destination;
+		try {
+			destination = new URL(url, document.baseURI);
+		} catch {
+			return;
+		}
+		if (destination.protocol !== 'http:' && destination.protocol !== 'https:') return;
+
+		if (destination.origin === window.location.origin) {
+			window.location.assign(destination.href);
+			return;
+		}
+
 		postExpoEvent('openUrl', {
-			url: url,
+			url: destination.href,
 			target: target
 		});
 	},

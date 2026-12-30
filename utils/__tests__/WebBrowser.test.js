@@ -23,10 +23,18 @@ describe('WebBrowser', () => {
 			await openBrowser('https://foobar');
 
 			expect(WebBrowser.openBrowserAsync.mock.calls).toHaveLength(1);
-			expect(WebBrowser.openBrowserAsync.mock.calls[0][0]).toBe('https://foobar');
+			expect(WebBrowser.openBrowserAsync.mock.calls[0][0]).toBe('https://foobar/');
 			expect(WebBrowser.openBrowserAsync.mock.calls[0][1].toolbarColor).toBe(Colors.blackish);
 			expect(WebBrowser.openBrowserAsync.mock.calls[0][1].controlsColor).toBe(Colors.blue);
 		});
+
+		it.each([ '/sso/OIDC/start/authelia', 'https://', 'mailto:help@example.com' ])(
+			'should not open unsupported URL %s', async (url) => {
+				await openBrowser(url);
+
+				expect(WebBrowser.openBrowserAsync).not.toHaveBeenCalled();
+			}
+		);
 
 		it('should call dismiss reopen when already presented', async () => {
 			WebBrowser.openBrowserAsync.mockRejectedValueOnce(new Error('Another WebBrowser is already being presented.'));
@@ -36,6 +44,25 @@ describe('WebBrowser', () => {
 
 			expect(WebBrowser.dismissBrowser.mock.calls).toHaveLength(1);
 			expect(WebBrowser.openBrowserAsync.mock.calls).toHaveLength(2);
+		});
+
+		it('should catch errors reopening the browser', async () => {
+			const retryError = new Error('reopen failed');
+			const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+			WebBrowser.openBrowserAsync
+				.mockRejectedValueOnce(new Error('Another WebBrowser is already being presented.'))
+				.mockRejectedValueOnce(retryError);
+
+			try {
+				await expect(openBrowser('https://foobar')).resolves.toBeUndefined();
+
+				expect(WebBrowser.dismissBrowser.mock.calls).toHaveLength(1);
+				expect(WebBrowser.openBrowserAsync.mock.calls).toHaveLength(2);
+				expect(warn).toHaveBeenCalledTimes(1);
+				expect(warn).toHaveBeenCalledWith('Could not dismiss and reopen browser', retryError);
+			} finally {
+				warn.mockRestore();
+			}
 		});
 
 		it('should catch errors dismissing the browser', async () => {
