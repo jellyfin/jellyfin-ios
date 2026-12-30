@@ -14,6 +14,8 @@ export const DownloadAction = {
 	OpenInFiles: 'open_in_files',
 	/** Play the download within this app. */
 	PlayInApp: 'play_in_app',
+	/** Retry a failed download. */
+	Retry: 'retry',
 	/** Share the download via the iOS action sheet. */
 	Share: 'share'
 } as const;
