@@ -1,0 +1,27 @@
+/**
+ * Copyright (c) 2026 Jellyfin Contributors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+Backport the RCTView change from React Native #51988 (MIT).
+https://github.com/react/react-native/commit/7e2f17ffe229e09288deba9061221835300ec153
+
+diff --git a/node_modules/react-native/React/Views/RCTView.m b/node_modules/react-native/React/Views/RCTView.m
+--- a/node_modules/react-native/React/Views/RCTView.m
++++ b/node_modules/react-native/React/Views/RCTView.m
+@@ -224,8 +224,11 @@
+ - (NSString *)accessibilityLabel
+ {
+   NSString *label = super.accessibilityLabel;
+   if (label) {
+     return label;
+   }
+-  return RCTRecursiveAccessibilityLabel(self);
++  if (self.isAccessibilityElement) {
++    return RCTRecursiveAccessibilityLabel(self);
++  }
++  return nil;
+ }
