@@ -30,7 +30,8 @@ platform :ios do
       ]
     )
 
-    xcodes(version: "26.6")
+    legacy = options[:legacy] == true
+    xcodes(version: legacy ? "26.6" : "27.3")
 
     cocoapods(
       podfile: 'ios',
@@ -51,7 +52,8 @@ platform :ios do
     build_app(
       scheme: "Jellyfin",
       workspace: "ios/Jellyfin.xcworkspace",
-      configuration: "Release"
+      configuration: "Release",
+      xcargs: legacy ? "IPHONEOS_DEPLOYMENT_TARGET=13.0" : ""
     )
 
     if options[:upload]

@@ -7,7 +7,7 @@
  */
 
 import React, { useState } from 'react';
-import { Dimensions, RefreshControl, type RefreshControlProps, StyleSheet } from 'react-native';
+import { RefreshControl, type RefreshControlProps, StyleSheet } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { WebView, type WebViewProps } from 'react-native-webview';
 
@@ -22,12 +22,11 @@ export interface RefreshWebViewProps extends WebViewProps {
  */
 const RefreshWebView = React.forwardRef<WebView, RefreshWebViewProps>(
 	function RefreshWebView({ isRefreshing, onRefresh, refreshControlProps = {}, ...webViewProps }, ref) {
-		const [ height, setHeight ] = useState(Dimensions.get('screen').height);
 		const [ isEnabled, setEnabled ] = useState(typeof onRefresh === 'function');
 
 		return (
 			<ScrollView
-				onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+				contentContainerStyle={styles.view}
 				refreshControl={
 					<RefreshControl
 						{...refreshControlProps}
@@ -51,7 +50,6 @@ const RefreshWebView = React.forwardRef<WebView, RefreshWebViewProps>(
 					style={
 						StyleSheet.flatten([
 							styles.view,
-							{ height },
 							webViewProps.style
 						])
 					}
@@ -63,8 +61,7 @@ const RefreshWebView = React.forwardRef<WebView, RefreshWebViewProps>(
 
 const styles = StyleSheet.create({
 	view: {
-		flex: 1,
-		height: '100%'
+		flex: 1
 	}
 });
 

@@ -57,6 +57,14 @@ Translations can be improved very easily from our [Weblate](https://translate.je
 
 4. Follow the directions in the terminal or browser window to open on a device or emulator.
 
+### iOS builds
+
+Use Xcode 27.1 or newer for iPhone Duo. The default build targets iOS 15 and later.
+For iOS 13 and 14, select the legacy option in Publish Beta or run
+`bundle exec fastlane beta legacy:true` with the usual signing environment.
+This uses Xcode 26.6 and overrides the app and pod deployment targets to iOS 13.
+The legacy build runs in compatibility mode on iPhone Duo.
+
 ## FAQ
 
 ### What is the difference between this and other Jellyfin app projects?

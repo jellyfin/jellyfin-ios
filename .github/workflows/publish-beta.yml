@@ -3,6 +3,10 @@ name: Publish Beta
 on:
   workflow_dispatch:
     inputs:
+      legacy:
+        description: Build for iOS 13 and 14 with Xcode 26.6
+        type: boolean
+        default: false
       upload:
         description: Upload the build to TestFlight
         type: boolean
@@ -85,4 +89,4 @@ jobs:
           APP_STORE_CONNECT_API_KEY_KEY: ${{ secrets.APP_STORE_KEY_CONTENTS_EXPO }}
           PILOT_CHANGELOG: ${{ github.event.inputs.changelog }}
           PILOT_NOTIFY_EXTERNAL_TESTERS: ${{ github.event.inputs.notify_testers }}
-        run: bundle exec fastlane beta upload:${{ github.event.inputs.upload }}
+        run: bundle exec fastlane beta legacy:${{ inputs.legacy }} upload:${{ github.event.inputs.upload }}

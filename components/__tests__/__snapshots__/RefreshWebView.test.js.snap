@@ -3,11 +3,15 @@
 exports[`RefreshWebView should render 1`] = `
 <RCTScrollView
   collapsable={false}
+  contentContainerStyle={
+    Object {
+      "flex": 1,
+    }
+  }
   handlerTag={1}
   handlerType="NativeViewGestureHandler"
   onGestureHandlerEvent={[Function]}
   onGestureHandlerStateChange={[Function]}
-  onLayout={[Function]}
   refreshControl={
     <RefreshControlMock
       enabled={false}
@@ -19,7 +23,6 @@ exports[`RefreshWebView should render 1`] = `
   style={
     Object {
       "flex": 1,
-      "height": "100%",
     }
   }
 >
@@ -63,7 +66,6 @@ exports[`RefreshWebView should render 1`] = `
             },
             Object {
               "flex": 1,
-              "height": 1334,
             },
           ]
         }

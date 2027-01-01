@@ -1,5 +1,7 @@
 #import "AppDelegate.h"
 
+#import <ExpoModulesCore/EXModuleRegistryProvider.h>
+#import <EXSplashScreen/EXSplashScreenService.h>
 #import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
@@ -29,11 +31,29 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
 @end
 #endif
 
+@interface AppDelegate ()
+@property (nonatomic, copy) NSDictionary *initialLaunchOptions;
+@end
+
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   RCTAppSetupPrepareApp(application);
+  self.initialLaunchOptions = launchOptions;
+  [super application:application didFinishLaunchingWithOptions:launchOptions];
+  return YES;
+}
+
+- (void)connectWindowScene:(UIWindowScene *)scene options:(UISceneConnectionOptions *)options
+{
+  self.window = [[UIWindow alloc] initWithWindowScene:scene];
+  NSMutableDictionary *launchOptions = [NSMutableDictionary dictionaryWithDictionary:self.initialLaunchOptions];
+  self.initialLaunchOptions = nil;
+  NSURL *url = options.URLContexts.anyObject.URL ?: options.userActivities.anyObject.webpageURL;
+  if (url) {
+    launchOptions[UIApplicationLaunchOptionsURLKey] = url;
+  }
 
   RCTBridge *bridge = [self.reactDelegate createBridgeWithDelegate:self launchOptions:launchOptions];
 
@@ -49,15 +69,13 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   UIView *rootView = [self.reactDelegate createRootViewWithBridge:bridge moduleName:@"main" initialProperties:initProps];
 
   rootView.backgroundColor = [UIColor whiteColor];
-  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
   UIViewController *rootViewController = [self.reactDelegate createRootViewController];
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
-  [self.window makeKeyAndVisible];
 
-  [super application:application didFinishLaunchingWithOptions:launchOptions];
-
-  return YES;
+  // Expo 46 checks for a key window before UIKit connects the scene.
+  EXSplashScreenService *splash = (EXSplashScreenService *)[EXModuleRegistryProvider getSingletonModuleForClass:EXSplashScreenService.class];
+  [splash showSplashScreenFor:rootViewController options:EXSplashScreenDefault];
 }
 
 - (NSArray<id<RCTBridgeModule>> *)extraModulesForBridge:(RCTBridge *)bridge
@@ -162,5 +180,68 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
 }
 
 #endif
+
+@end
+
+@interface JellyfinSceneDelegate : UIResponder <UIWindowSceneDelegate>
+@property (nonatomic, strong) UIWindow *window;
+@end
+
+@implementation JellyfinSceneDelegate
+
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options
+{
+  AppDelegate *delegate = (AppDelegate *)UIApplication.sharedApplication.delegate;
+  if (delegate.window) {
+    delegate.window.windowScene = (UIWindowScene *)scene;
+    [self scene:scene openURLContexts:options.URLContexts];
+    for (NSUserActivity *activity in options.userActivities) {
+      [self scene:scene continueUserActivity:activity];
+    }
+  } else {
+    [delegate connectWindowScene:(UIWindowScene *)scene options:options];
+  }
+  self.window = delegate.window;
+  [self.window makeKeyAndVisible];
+}
+
+- (void)scene:(UIScene *)scene openURLContexts:(NSSet<UIOpenURLContext *> *)contexts
+{
+  UIApplication *app = UIApplication.sharedApplication;
+  for (UIOpenURLContext *context in contexts) {
+    NSMutableDictionary *options = [NSMutableDictionary dictionary];
+    options[UIApplicationOpenURLOptionsSourceApplicationKey] = context.options.sourceApplication;
+    options[UIApplicationOpenURLOptionsAnnotationKey] = context.options.annotation;
+    options[UIApplicationOpenURLOptionsOpenInPlaceKey] = @(context.options.openInPlace);
+    [app.delegate application:app openURL:context.URL options:options];
+  }
+}
+
+- (void)scene:(UIScene *)scene continueUserActivity:(NSUserActivity *)userActivity
+{
+  UIApplication *app = UIApplication.sharedApplication;
+  [app.delegate application:app continueUserActivity:userActivity restorationHandler:^(NSArray *objects) {}];
+}
+
+// Expo 46 delivers lifecycle events to modules through the application delegate.
+- (void)sceneDidBecomeActive:(UIScene *)scene
+{
+  [UIApplication.sharedApplication.delegate applicationDidBecomeActive:UIApplication.sharedApplication];
+}
+
+- (void)sceneWillResignActive:(UIScene *)scene
+{
+  [UIApplication.sharedApplication.delegate applicationWillResignActive:UIApplication.sharedApplication];
+}
+
+- (void)sceneWillEnterForeground:(UIScene *)scene
+{
+  [UIApplication.sharedApplication.delegate applicationWillEnterForeground:UIApplication.sharedApplication];
+}
+
+- (void)sceneDidEnterBackground:(UIScene *)scene
+{
+  [UIApplication.sharedApplication.delegate applicationDidEnterBackground:UIApplication.sharedApplication];
+}
 
 @end
